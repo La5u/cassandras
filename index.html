@@ -5,11 +5,11 @@
 <title>Cassandras — AI safety in their own words</title>
 <style>
 :root { background:#faf8f2; color:#24211f; font:16px/1.5 system-ui,sans-serif }
-body { margin:auto; max-width:52rem; padding:4rem 6vw }
-h1 { font:normal clamp(3.4rem,11vw,7.5rem)/1 Georgia,serif; letter-spacing:-.06em; margin:0 }
+body { margin:auto; max-width:58rem; padding:2rem 5vw }
+h1 { font:normal clamp(3.4rem,11vw,6rem)/1 Georgia,serif; letter-spacing:-.06em; margin:0 }
 header p { max-width:38rem; font-size:1.04rem }
-nav,footer { display:flex; gap:1.1rem; flex-wrap:wrap }
-nav { margin:2rem 0 1rem; font:1rem monospace }
+footer { display:flex; gap:1.1rem; flex-wrap:wrap }
+
 a { color:#983820; text-underline-offset:.2em }
 a:hover { color:black }
 article { display:grid; grid-template-columns:9rem 1fr; border-top:1px solid #ccc5b8; padding:2rem 0 }
@@ -26,330 +26,422 @@ blockquote { font:normal clamp(1.34rem,3vw,1.7rem)/1.35 Georgia,serif; margin:1r
   article { display:block }
   aside { margin-bottom:.5rem }
 }
+[data-lab="Anthropic"] { --ink:#b24320 }
+[data-lab="OpenAI"] { --ink:#006952 }
+[data-lab="Google"],[data-lab="Google DeepMind"] { --ink:#345eb2 }
+[data-lab="xAI"] { --ink:#834398 }
+article[data-lab] small { color:var(--ink); font-weight:550 }
+article:has(:target) { background:#f3ecdb }
+figure { margin:2rem 0; border-block:1px solid; padding:1.2rem 0 }
+figcaption, .legend { display:flex; flex-wrap:wrap; align-items:center; gap:.4rem 1rem }
+figcaption { justify-content:space-between }
+.legend { margin:1rem 0; font-size:.88rem }
+.legend b { color:var(--ink) }
+#grid { display:grid; grid-template-columns: minmax(7rem,1.8fr) repeat(5,1fr); align-items:stretch; font-size:.87rem }
+.cell { display:flex; flex-wrap:wrap; align-content:center; align-items:center; padding:.45rem 0; border-top:1px solid #d6d1c6; min-height:2rem }
+.year,.marks { justify-content:center; border-left:1px dashed #d6d1c6 }
+.year { border-top:none; font-weight:600 }
+.dot { display:grid; place-items:center; width:1.75rem; height:1.75rem; border-radius:50% }
+.dot:before { content:""; width:.95rem; height:.95rem; background:var(--ink); border-radius:50% }
+.dot.fired:before { border-radius:1px; transform:rotate(45deg); width:.82rem; height:.82rem }
+.dot:hover,.dot:focus-visible { outline:2px solid var(--ink) }
+output { display:block; font-size:.92rem; margin:.6rem 0; min-height:1.6em }
+details { border-top:1px solid #ccc5b8 }
+summary { cursor:pointer; padding:1rem 0; font-weight:600 }
+section>h2 { margin:2rem 0 1rem }
+@media(max-width:640px) {
+  #grid { font-size:.76rem; grid-template-columns:6rem repeat(5,1fr) }
+  .legend { gap:.4rem .8rem }
+  .dot { width:1.5rem; height:1.5rem }
+  output { min-height:3em }
+}
 </style>
 <header>
   <h1>Cassandras</h1>
-  <p>AI researchers and employees on why they left, what they saw and the safeguards they want.</p>
-  <small>Excerpts in order of publication. Dates link to individual entries. Some speakers stayed at their labs.</small>
-  <nav aria-label="Jump to year"><a href="#y2020">2020</a> <a href="#y2021">2021</a> <a href="#y2023">2023</a> <a href="#y2024">2024</a> <a href="#y2025">2025</a> <a href="#y2026">2026</a> </nav>
+  <p>People who linked their resignation or firing to AI model safety, alignment or oversight, in their own words.</p>
+  <a href="#other">Other statements and departures ↓</a>
 </header>
+<figure>
+  <figcaption><h2>Departures by year</h2><strong id="totals"></strong></figcaption>
+  <div class="legend">
+    <b data-lab="OpenAI">OpenAI</b><b data-lab="Anthropic">Anthropic</b>
+    <b data-lab="Google">Google / DeepMind</b><b data-lab="xAI">xAI</b>
+    <span>● Quit</span><span>◆ Fired</span>
+  </div>
+  <div id="grid" role="group" aria-label="Each point links to one person’s statement"></div>
+  <output id="hint">Select a point to read the statement.</output>
+  <small>One mark per person, grouped by the main concern they raised. Dismissal motives are disputed. “Reported” uses the announcement year when the departure date is unclear. Dates beside sources refer to publication.</small>
+</figure>
 <main>
-<article id="y2020">
-  <aside><a href="#gebru-2020-12-03"><time datetime="2020-12-03">2020-12-03</time></a></aside>
-  <div id="gebru-2020-12-03">
-    <h2>Timnit Gebru</h2>
-    <small>Google · Disputed departure</small>
-    <blockquote>“I was fired by @JeffDean for my email to Brain women and Allies.”</blockquote>
-    <p>Google said she resigned.</p>
-    <footer> <a href="https://techcrunch.com/2020/12/03/googles-co-lead-of-ethical-ai-team-says-she-was-fired-for-sending-an-email/">Source</a> <a href="https://techcrunch.com/2021/02/19/google-fires-top-ai-ethics-researcher-margaret-mitchell/">Context</a></footer>
-  </div>
-</article>
-
-<article id="y2021">
-  <aside><a href="#mitchell-2021-02-19"><time datetime="2021-02-19">2021-02-19</time></a></aside>
-  <div id="mitchell-2021-02-19">
-    <h2>Margaret Mitchell</h2>
-    <small>Google · Dismissal</small>
-    <blockquote>“It is my hope that speaking out will lead to one more step on the path of ethical AI.”</blockquote>
-    <p>Google cited conduct and security violations.</p>
-    <footer> <a href="https://techcrunch.com/2021/02/19/google-fires-top-ai-ethics-researcher-margaret-mitchell/">Source</a></footer>
-  </div>
-</article>
-
-<article>
-  <aside><a href="#amodei-2021-05-28"><time datetime="2021-05-28">2021-05-28</time></a></aside>
-  <div id="amodei-2021-05-28">
-    <h2>Dario Amodei</h2>
-    <small>OpenAI → Anthropic · Founding mission</small>
-    <blockquote>“Anthropic’s goal is to make the fundamental research advances that will let us build more capable, general, and reliable AI systems”</blockquote>
-    <p>Fellow founders Daniela Amodei, Tom Brown, Jack Clark, Jared Kaplan, Sam McCandlish and Chris Olah also left OpenAI. Amodei speaks for himself here.</p>
-    <footer> <a href="https://www.anthropic.com/news/anthropic-raises-124-million-to-build-more-reliable-general-ai-systems">Source</a> <a href="https://stanfordtechreview.com/articles/anthropic-s1-founder-llc-seven-founders-class-f">Context</a></footer>
-  </div>
-</article>
-
-<article id="y2023">
-  <aside><a href="#hinton-2023-05-01"><time datetime="2023-05-01">2023-05-01</time></a></aside>
-  <div id="hinton-2023-05-01">
-    <h2>Geoffrey Hinton</h2>
-    <small>Google · Resignation</small>
-    <blockquote>“I left so that I could talk about the dangers of AI without considering how this impacts Google”</blockquote>
-    <footer> <a href="https://www.abc.net.au/news/2023-05-03/geoffrey-hinton-godfather-of-ai-quits-google-with-danger-warning/102297868">Source</a></footer>
-  </div>
-</article>
-
-<article>
-  <aside><a href="#altman-2023-05-30"><time datetime="2023-05-30">2023-05-30</time></a></aside>
-  <div id="altman-2023-05-30">
-    <h2>Sam Altman, Demis Hassabis &amp; Dario Amodei</h2>
-    <small>OpenAI, Google DeepMind &amp; Anthropic · Among the signers</small>
-    <blockquote>“Mitigating the risk of extinction from AI should be a global priority alongside other societal-scale risks such as pandemics and nuclear war.”</blockquote>
-    <footer> <a href="https://safe.ai/work/press-release-ai-risk">Source</a></footer>
-  </div>
-</article>
-
-<article id="y2024">
-  <aside><a href="#leike-2024-05-17"><time datetime="2024-05-17">2024-05-17</time></a></aside>
-  <div id="leike-2024-05-17">
-    <h2>Jan Leike</h2>
-    <small>OpenAI · Resignation</small>
-    <blockquote>“But over the past years, safety culture and processes have taken a backseat to shiny products.”</blockquote>
-    <footer> <a href="https://x.com/janleike/status/1791498184671605209">Source</a> <a href="https://archiveofai.com/snapshots/2024-05-17-openai-superalignment-dissolution-nda-2/">Archived coverage</a></footer>
-  </div>
-</article>
-
-<article>
-  <aside><a href="#dragan-2024-05-17"><time datetime="2024-05-17">2024-05-17</time></a></aside>
-  <div id="dragan-2024-05-17">
-    <h2>Anca Dragan, Helen King &amp; Allan Dafoe</h2>
-    <small>Google DeepMind · Safety framework</small>
-    <blockquote>“Today, we are introducing our Frontier Safety Framework — a set of protocols for proactively identifying future AI capabilities that could cause severe harm”</blockquote>
-    <footer> <a href="https://deepmind.google/blog/introducing-the-frontier-safety-framework/">Source</a></footer>
-  </div>
-</article>
-
-<article>
-  <aside><a href="#krueger-2024-05-22"><time datetime="2024-05-22">2024-05-22</time></a></aside>
-  <div id="krueger-2024-05-22">
-    <h2>Gretchen Krueger</h2>
-    <small>OpenAI · Resignation</small>
-    <blockquote>“We need to do more to improve foundational things like decision-making processes; accountability; transparency”</blockquote>
-    <footer> <a href="https://x.com/GretchenMarina/status/1793403475260551517">Source</a> <a href="https://www.webpronews.com/openai-loses-another-researcher-who-raises-more-concerns-about-company/">Context</a></footer>
-  </div>
-</article>
-
-<article>
-  <aside><a href="#kokotajlo-2024-06-04"><time datetime="2024-06-04">2024-06-04</time></a></aside>
-  <div id="kokotajlo-2024-06-04">
-    <h2>Daniel Kokotajlo</h2>
-    <small>OpenAI · Resignation</small>
-    <blockquote>“In April, I resigned from OpenAI after losing confidence that the company would behave responsibly in its attempt to build artificial general intelligence”</blockquote>
-    <footer> <a href="https://x.com/DKokotajlo67142/status/1797994238468407380">Source</a> <a href="https://threadreaderapp.com/thread/1797994238468407380.html">Mirror</a></footer>
-  </div>
-</article>
-
-<article>
-  <aside><a href="#hilton-2024-06-04"><time datetime="2024-06-04">2024-06-04</time></a></aside>
-  <div id="hilton-2024-06-04">
-    <h2>Jacob Hilton, Daniel Kokotajlo, Ramana Kumar, Neel Nanda, William Saunders, Carroll Wainwright &amp; Daniel Ziegler</h2>
-    <small>OpenAI &amp; Google DeepMind · Joint letter with six anonymous signers</small>
-    <blockquote>“That the company will not retaliate against current and former employees who publicly share risk-related confidential information after other processes have failed.”</blockquote>
-    <footer> <a href="https://righttowarn.ai/">Source</a></footer>
-  </div>
-</article>
-
-<article>
-  <aside><a href="#sutskever-2024-06-19"><time datetime="2024-06-19">2024-06-19</time></a></aside>
-  <div id="sutskever-2024-06-19">
-    <h2>Ilya Sutskever, Daniel Gross &amp; Daniel Levy</h2>
-    <small>Safe Superintelligence · Founding statement</small>
-    <blockquote>“We plan to advance capabilities as fast as possible while making sure our safety always remains ahead.”</blockquote>
-    <footer> <a href="https://ssi.inc/">Source</a></footer>
-  </div>
-</article>
-
-<article>
-  <aside><a href="#schulman-2024-08-06"><time datetime="2024-08-06">2024-08-06</time></a></aside>
-  <div id="schulman-2024-08-06">
-    <h2>John Schulman</h2>
-    <small>OpenAI · Resignation</small>
-    <blockquote>“This choice stems from my desire to deepen my focus on AI alignment”</blockquote>
-    <p>Schulman said he had OpenAI’s support for alignment research.</p>
-    <footer> <a href="https://x.com/johnschulman2/status/1820610863499509855">Source</a> <a href="https://threadreaderapp.com/thread/1820610863499509855.html">Mirror</a></footer>
-  </div>
-</article>
-
-<article>
-  <aside><a href="#saunders-2024-09-17"><time datetime="2024-09-17">2024-09-17</time></a></aside>
-  <div id="saunders-2024-09-17">
-    <h2>William Saunders</h2>
-    <small>OpenAI · Senate testimony on his resignation</small>
-    <blockquote>“I resigned from OpenAI because I lost faith that by themselves they will make responsible decisions about AGI.”</blockquote>
-    <footer> <a href="https://www.judiciary.senate.gov/imo/media/doc/2024-09-17_pm_-_testimony_-_saunders.pdf">Source</a></footer>
-  </div>
-</article>
-
-<article>
-  <aside><a href="#brundage-2024-10-23"><time datetime="2024-10-23">2024-10-23</time></a></aside>
-  <div id="brundage-2024-10-23">
-    <h2>Miles Brundage</h2>
-    <small>OpenAI · Departure statement</small>
-    <blockquote>“In short, neither OpenAI nor any other frontier lab is ready, and the world is also not ready.”</blockquote>
-    <footer> <a href="https://milesbrundage.substack.com/p/why-im-leaving-openai-and-what-im">Source</a></footer>
-  </div>
-</article>
-
-<article>
-  <aside><a href="#amodei-2024-11-11"><time datetime="2024-11-11">2024-11-11</time></a></aside>
-  <div id="amodei-2024-11-11">
-    <h2>Dario Amodei</h2>
-    <small>OpenAI → Anthropic · Looking back on leaving</small>
-    <blockquote>“How can safety not just be something we say because it helps with recruiting.”</blockquote>
-    <footer> <a href="https://lexfridman.com/?p=6075">Source</a></footer>
-  </div>
-</article>
-
-<article id="y2025">
-  <aside><a href="#adler-2025-01-27"><time datetime="2025-01-27">2025-01-27</time></a></aside>
-  <div id="adler-2025-01-27">
-    <h2>Steven Adler</h2>
-    <small>Formerly OpenAI · Warning after leaving</small>
-    <blockquote>“Honestly I'm pretty terrified by the pace of AI development these days.”</blockquote>
-    <footer> <a href="https://x.com/sjgadler/status/1883928200029602236">Source</a> <a href="https://threadreaderapp.com/thread/1883928200029602236.html">Mirror</a></footer>
-  </div>
-</article>
-
-<article>
-  <aside><a href="#hinton-2025-10-22"><time datetime="2025-10-22">2025-10-22</time></a></aside>
-  <div id="hinton-2025-10-22">
-    <h2>Geoffrey Hinton &amp; Yoshua Bengio</h2>
-    <small>Statement on Superintelligence · Among the signers</small>
-    <blockquote>“We call for a prohibition on the development of superintelligence, not lifted before there is broad scientific consensus that it will be done safely and controllably, and strong public buy-in.”</blockquote>
-    <footer> <a href="https://superintelligence-statement.org/en">Source</a> <a href="https://www.axios.com/2025/10/22/superintelligence-ai-pause-yoshua-bengio">Context</a></footer>
-  </div>
-</article>
-
-<article id="y2026">
-  <aside><a href="#sharma-2026-02-09"><time datetime="2026-02-09">2026-02-09</time></a></aside>
-  <div id="sharma-2026-02-09">
-    <h2>Mrinank Sharma</h2>
-    <small>Anthropic · Resignation letter</small>
-    <blockquote>“Throughout my time here, I’ve repeatedly seen how hard it is to truly let our values govern our actions”</blockquote>
-    <footer> <a href="https://globalnews.ca/news/11664538/anthropic-ai-safety-researcher-mrinank-sharma-quits-concerns/">Source</a></footer>
-  </div>
-</article>
-
-<article>
-  <aside><a href="#hitzig-2026-02-11"><time datetime="2026-02-11">2026-02-11</time></a></aside>
-  <div id="hitzig-2026-02-11">
-    <h2>Zoë Hitzig</h2>
-    <small>OpenAI · Resignation over ChatGPT advertising</small>
-    <blockquote>“This week confirmed my slow realization that OpenAI seems to have stopped asking the questions I’d joined to help answer.”</blockquote>
-    <footer> <a href="https://arstechnica.com/information-technology/2026/02/openai-researcher-quits-over-fears-that-chatgpt-ads-could-manipulate-users/">Source</a></footer>
-  </div>
-</article>
-
-<article>
-  <aside><a href="#kalinowski-2026-03-07"><time datetime="2026-03-07">2026-03-07</time></a></aside>
-  <div id="kalinowski-2026-03-07">
-    <h2>Caitlin Kalinowski</h2>
-    <small>OpenAI · Resignation over the Pentagon agreement</small>
-    <blockquote>“But surveillance of Americans without judicial oversight and lethal autonomy without human authorization are lines that deserved more deliberation than they got.”</blockquote>
-    <footer> <a href="https://www.linkedin.com/posts/ckalinowski_i-resigned-from-openai-i-care-deeply-about-share-7436085772010586112-DoNk/">Source</a></footer>
-  </div>
-</article>
-
-<article>
-  <aside><a href="#turner-2026-07-15"><time datetime="2026-07-15">2026-07-15</time></a></aside>
-  <div id="turner-2026-07-15">
-    <h2>Alex Turner</h2>
-    <small>Google DeepMind · Resignation over the Pentagon agreement</small>
-    <blockquote>“At that point, I couldn’t stay at Google in good conscience, so I left.”</blockquote>
-    <footer> <a href="https://turntrout.com/why-i-left-google-deepmind">Source</a></footer>
-  </div>
-</article>
-
-<article>
-  <aside><a href="#coxon-2026-09-09"><time datetime="2026-09-09">2026-09-09</time></a></aside>
-  <div id="coxon-2026-09-09">
-    <h2>Jacob Coxon</h2>
-    <small>Anthropic · Resignation</small>
-    <blockquote>“Neither company is acting responsibly. They are racing straight to self-improving superintelligence and gambling with our lives.”</blockquote>
-    <p>Coxon was referring to Anthropic and OpenAI.</p>
-    <footer> <a href="https://x.com/hilbertspaess/status/2097476196791709843">Source</a> <a href="https://archive.ph/HP7G1">Archived post</a></footer>
-  </div>
-</article>
-
-<article>
-  <aside><a href="#benton-2026-09-11"><time datetime="2026-09-11">2026-09-11</time></a></aside>
-  <div id="benton-2026-09-11">
-    <h2>Joe Benton</h2>
-    <small>Formerly Anthropic · Warning after leaving</small>
-    <blockquote>“A company could undergo an intelligence explosion, or lose control of its systems, without the public ever knowing.”</blockquote>
-    <footer> <a href="https://x.com/JoeJBenton/status/2098480585119572317">Source</a> <a href="https://nitter.cf/joejbenton">Mirror</a></footer>
-  </div>
-</article>
-
-<article>
-  <aside><a href="#ladish-2026-09-29"><time datetime="2026-09-29">2026-09-29</time></a></aside>
+<article data-lab="Anthropic" data-year="2022" data-reason="Oversight" data-outcome="Quit">
+  <aside><a href="#ladish-2026-09-29">2022</a></aside>
   <div id="ladish-2026-09-29">
     <h2>Jeffrey Ladish</h2>
-    <small>Formerly Anthropic · Interview on leaving</small>
+    <small>Anthropic · Quit · Oversight</small>
     <blockquote>“I left Anthropic because it seemed like we needed actual government oversight of AI development.”</blockquote>
-    <footer> <a href="https://www.youtube.com/watch?v=HmocBOMAkVw&amp;t=50s">Source</a> <a href="https://aisafetydatabase.org/quote-ladish-from-inside.html">Excerpt</a></footer>
+    <p>Ladish gave the year separately. He explained his reason four years later.</p>
+    <footer><time datetime="2026-09-29">2026-09-29</time>  <a href="https://www.youtube.com/watch?v=HmocBOMAkVw&amp;t=50s">Source</a> <a href="https://aisafetydatabase.org/quote-ladish-from-inside.html">Excerpt</a> <a href="https://forum.effectivealtruism.org/posts/fJycPfYuBHKoai98q/ai-companies-are-not-on-track-to-secure-model-weights">Further evidence</a></footer>
   </div>
 </article>
 
-<article>
-  <aside><a href="#korbak-2026-10-08"><time datetime="2026-10-08">2026-10-08</time></a></aside>
-  <div id="korbak-2026-10-08">
-    <h2>Tomek Korbak, Jasmine Wang &amp; Mikita Balesni</h2>
-    <small>OpenAI · Joint letter after dismissal</small>
-    <blockquote>“We do not believe the path to superintelligence can be navigated safely if the people closest to the risks can no longer work in high-trust, high-bandwidth ways with each other and with third parties.”</blockquote>
-    <p>OpenAI cited violations of its rules for sensitive information.</p>
-    <footer> <a href="https://mikitabalesni.com/letter/letter.pdf">Source</a> <a href="https://www.cbsnews.com/news/openai-defends-firing-safety-researchers/">Context</a></footer>
+<article data-lab="Google" data-year="2023" data-reason="Speaking up" data-outcome="Quit">
+  <aside><a href="#hinton-2023-05-01">Spring 2023</a></aside>
+  <div id="hinton-2023-05-01">
+    <h2>Geoffrey Hinton</h2>
+    <small>Google · Quit · Speaking up</small>
+    <blockquote>“I left so that I could talk about the dangers of AI without considering how this impacts Google”</blockquote>
+    <p>Hinton said Google had acted responsibly. He wanted to speak freely about AI risks.</p>
+    <footer><time datetime="2023-05-01">2023-05-01</time>  <a href="https://www.abc.net.au/news/2023-05-03/geoffrey-hinton-godfather-of-ai-quits-google-with-danger-warning/102297868">Source</a></footer>
   </div>
 </article>
 
-<article>
-  <aside><a href="#balesni-2026-10-08"><time datetime="2026-10-08">2026-10-08</time></a></aside>
-  <div id="balesni-2026-10-08">
-    <h2>Mikita Balesni</h2>
-    <small>OpenAI · Disputed reason for dismissal</small>
-    <blockquote>“I believe we were fired for prioritizing safety over the near-term interests of OpenAI as a corporation”</blockquote>
-    <p>OpenAI denied firing the three for raising safety concerns.</p>
-    <footer> <a href="https://x.com/balesni/status/2108262814003687745">Source</a> <a href="https://www.investing.com/news/economy-news/openai-says-it-has-fired-three-researchers-for-violating-sensitive-information-policy-4940278">Context</a></footer>
+<article data-lab="OpenAI" data-year="2024" data-reason="Safety priorities" data-outcome="Quit">
+  <aside><a href="#saunders-2024-09-17">Feb 2024</a></aside>
+  <div id="saunders-2024-09-17">
+    <h2>William Saunders</h2>
+    <small>OpenAI · Quit · Safety priorities</small>
+    <blockquote>“I resigned from OpenAI because I lost faith that by themselves they will make responsible decisions about AGI.”</blockquote>
+
+    <footer><time datetime="2024-09-17">2024-09-17</time>  <a href="https://www.judiciary.senate.gov/imo/media/doc/2024-09-17_pm_-_testimony_-_saunders.pdf">Source</a> <a href="https://time.com/6985866/openai-whistleblowers-interview-google-deepmind/">Further evidence</a></footer>
   </div>
 </article>
 
-<article>
-  <aside><a href="#kim-2026-10-16"><time datetime="2026-10-16">2026-10-16</time></a></aside>
+<article data-lab="OpenAI" data-year="2024" data-reason="Safety priorities" data-outcome="Quit">
+  <aside><a href="#kokotajlo-2024-06-04">Apr 2024</a></aside>
+  <div id="kokotajlo-2024-06-04">
+    <h2>Daniel Kokotajlo</h2>
+    <small>OpenAI · Quit · Safety priorities</small>
+    <blockquote>“In April, I resigned from OpenAI after losing confidence that the company would behave responsibly in its attempt to build artificial general intelligence”</blockquote>
+
+    <footer><time datetime="2024-06-04">2024-06-04</time>  <a href="https://x.com/DKokotajlo67142/status/1797994238468407380">Source</a> <a href="https://threadreaderapp.com/thread/1797994238468407380.html">Mirror</a></footer>
+  </div>
+</article>
+
+<article data-lab="OpenAI" data-year="2024" data-reason="Safety priorities" data-outcome="Quit">
+  <aside><a href="#leike-2024-05-17">May 2024</a></aside>
+  <div id="leike-2024-05-17">
+    <h2>Jan Leike</h2>
+    <small>OpenAI · Quit · Safety priorities</small>
+    <blockquote>“But over the past years, safety culture and processes have taken a backseat to shiny products.”</blockquote>
+    <p>Leike said disagreements with leadership over priorities had reached a breaking point.</p>
+    <footer><time datetime="2024-05-17">2024-05-17</time>  <a href="https://x.com/janleike/status/1791498184671605209">Source</a> <a href="https://archiveofai.com/snapshots/2024-05-17-openai-superalignment-dissolution-nda-2/">Archived coverage</a></footer>
+  </div>
+</article>
+
+<article data-lab="OpenAI" data-year="2024" data-reason="Safety priorities" data-outcome="Quit">
+  <aside><a href="#ngo-2024-11-14">Nov 2024</a></aside>
+  <div id="ngo-2024-11-14">
+    <h2>Richard Ngo</h2>
+    <small>OpenAI · Quit · Safety priorities</small>
+    <blockquote>“how much harder it is to contribute in a robustly positive way to the 'go well' part of the mission, especially when it comes to preventing existential risks to humanity.”</blockquote>
+    <p>Ngo described several reasons for leaving, including the difficulty of reducing existential risk.</p>
+    <footer><time datetime="2024-11-14">2024-11-14</time> <a href="https://www.datacenterdynamics.com/en/news/richard-ngo-quits-openai-governance-team-over-concerns-about-departure-from-mission-of-making-agi-go-well/">Source</a></footer>
+  </div>
+</article>
+
+<article data-lab="OpenAI" data-year="2024" data-reason="Safety priorities" data-outcome="Quit">
+  <aside><a href="#adler-2025-01-27">Nov 2024</a></aside>
+  <div id="adler-2025-01-27">
+    <h2>Steven Adler</h2>
+    <small>OpenAI · Quit · Safety priorities</small>
+    <blockquote>“When my manager left the company, our team disbanded and it became clear that to stay at OpenAI would mean working on things I did not believe in, rather than a safety-oriented role.”</blockquote>
+    <p>Adler explained his decision in UK parliamentary testimony. His earlier announcement dates the departure.</p>
+    <footer><time datetime="2026-10-13">2026-10-13</time> <a href="https://committees.parliament.uk/oralevidence/18133/html/">Source</a> <a href="https://threadreaderapp.com/thread/1883928200029602236.html">Further evidence</a></footer>
+  </div>
+</article>
+
+<article data-lab="xAI" data-year="2025" data-reason="Speaking up" data-outcome="Fired">
+  <aside><a href="#kim-2026-10-16">Sep 2025</a></aside>
   <div id="kim-2026-10-16">
     <h2>Devin Kim</h2>
-    <small>xAI · Testimony alleging retaliation</small>
+    <small>xAI · Fired · Speaking up</small>
     <blockquote>“In September 2025, he fired me the same week I was scheduled to present my safety findings to leadership”</blockquote>
-    <p>Kim’s allegation appears in his lawsuit.</p>
-    <footer> <a href="https://hearinghearings.nyc/hearings/committee-on-technology-continuing-discussion-about-the-risks-posed-by-artificial-intelligence-2026-10-16/">Source</a> <a href="https://news.bloomberglaw.com/litigation/former-xai-staffer-says-he-was-fired-for-questioning-grok-safety">Context</a></footer>
+    <p>Kim alleges retaliation for raising concerns about Grok safeguards. He filed suit in 2026.</p>
+    <footer><time datetime="2026-10-16">2026-10-16</time>  <a href="https://hearinghearings.nyc/hearings/committee-on-technology-continuing-discussion-about-the-risks-posed-by-artificial-intelligence-2026-10-16/">Source</a> <a href="https://news.bloomberglaw.com/litigation/former-xai-staffer-says-he-was-fired-for-questioning-grok-safety">Context</a></footer>
   </div>
 </article>
 
-<article>
-  <aside><a href="#hubinger-2026-11-23"><time datetime="2026-11-23">2026-11-23</time></a></aside>
-  <div id="hubinger-2026-11-23">
-    <h2>Evan Hubinger</h2>
-    <small>Anthropic · Proposal for regulatory oversight</small>
-    <blockquote>“advocating for regulators to have blocking authority over internal deployments of new frontier models.”</blockquote>
-    <footer> <a href="https://www.lesswrong.com/posts/HE3Styo9vpk7m8zi4/evhub-s-shortform?commentId=7wDTwjeRuPfvukqWK">Source</a></footer>
+<article data-lab="Google DeepMind" data-year="2026" data-reason="Oversight" data-outcome="Quit">
+  <aside><a href="#engels-2026-09-12">Aug 2026</a></aside>
+  <div id="engels-2026-09-12">
+    <h2>Josh Engels</h2>
+    <small>Google DeepMind · Quit · Oversight</small>
+    <blockquote>“But we don’t currently know how to make sure AIs are safe enough for RSI, and a misaligned RSI loop could be catastrophic.”</blockquote>
+    <p>Engels said he enjoyed working at DeepMind and moved to METR for independent evaluations. RSI means recursive self-improvement.</p>
+    <footer><time datetime="2026-09-12">2026-09-12</time> <a href="https://x.com/JoshAEngels/status/2098890712830169115">Source</a> <a href="https://twiscan.com/en/x/JoshAEngels">Further evidence</a></footer>
   </div>
 </article>
 
-<article>
-  <aside><a href="#mccoy-2026-12-04"><time datetime="2026-12-04">2026-12-04</time></a></aside>
-  <div id="mccoy-2026-12-04">
-    <h2>Vie McCoy</h2>
-    <small>OpenAI · Departure statement</small>
-    <blockquote>“Rather, I suspect our current trajectory is one that ends up with humans ruled over by machines (of loving grace).”</blockquote>
-    <footer> <a href="https://x.com/viemccoy/status/2128999039001915859">Source</a> <a href="https://aisafetydatabase.org/quotes-resignations.html">Context</a></footer>
+<article data-lab="Anthropic" data-year="2026" data-reason="Oversight" data-outcome="Quit">
+  <aside><a href="#benton-2026-09-11">Aug 2026</a></aside>
+  <div id="benton-2026-09-11">
+    <h2>Joe Benton</h2>
+    <small>Anthropic · Quit · Oversight</small>
+    <blockquote>“An AI company could undergo an intelligence explosion, or lose control of their systems, without the public ever knowing. I don’t think that is acceptable.”</blockquote>
+    <p>Benton left to assess model risks independently at METR.</p>
+    <footer><time datetime="2026-09-11">2026-09-11</time> <a href="https://jbenton1.substack.com/p/why-i-left-anthropics-safety-team">Source</a></footer>
   </div>
 </article>
 
-<article>
-  <aside><a href="#weinberg-2026-12-07"><time datetime="2026-12-07">2026-12-07</time></a></aside>
+<article data-lab="Anthropic" data-year="2026" data-reason="Pace of development" data-outcome="Quit">
+  <aside><a href="#coxon-2026-09-09">Sep 2026</a></aside>
+  <div id="coxon-2026-09-09">
+    <h2>Jacob Coxon</h2>
+    <small>Anthropic · Quit · Pace of development</small>
+    <blockquote>“Neither company is acting responsibly. They are racing straight to self-improving superintelligence and gambling with our lives.”</blockquote>
+    <p>Coxon was referring to Anthropic and OpenAI.</p>
+    <footer><time datetime="2026-09-09">2026-09-09</time>  <a href="https://x.com/hilbertspaess/status/2097476196791709843">Source</a> <a href="https://archive.ph/HP7G1">Archived post</a></footer>
+  </div>
+</article>
+
+<article data-lab="Anthropic" data-year="2026" data-reason="Oversight" data-outcome="Quit">
+  <aside><a href="#weinberg-2026-12-07">Sep 2026</a></aside>
   <div id="weinberg-2026-12-07">
     <h2>Gavin Weinberg</h2>
-    <small>Anthropic · Statement on leaving</small>
-    <blockquote>“AI companies are making world-historic decisions behind closed doors.”</blockquote>
-    <footer> <a href="https://x.com/gavinlweinberg/status/2130010968424157291">Source</a> <a href="https://www.washingtonpost.com/wp-intelligence/ai-tech-brief/2026/12/08/ai-tech-brief-researchers-quit-slow-ai/">Context</a></footer>
+    <small>Anthropic · Quit · Oversight</small>
+    <blockquote>“In September, I quit. AI companies are letting AI build itself without a good plan to prevent catastrophe.”</blockquote>
+    <p>Weinberg left to push for government oversight.</p>
+    <footer><time datetime="2026-12-07">2026-12-07</time>  <a href="https://x.com/gavinlweinberg/status/2130010968424157291">Source</a> <a href="https://www.washingtonpost.com/wp-intelligence/ai-tech-brief/2026/12/08/ai-tech-brief-researchers-quit-slow-ai/">Context</a> <a href="https://www.lesswrong.com/posts/GWgDFrBrJtwWKRNQ8/pivots-warnings-and-revealed-preferences">Further evidence</a></footer>
   </div>
 </article>
 
-<article>
-  <aside><a href="#klingner-2026-12-10"><time datetime="2026-12-10">2026-12-10</time></a></aside>
+<article data-lab="OpenAI" data-year="2026" data-reason="Safety priorities" data-outcome="Quit">
+  <aside><a href="#robinson-2026-10-03">Sep–Oct 2026</a></aside>
+  <div id="robinson-2026-10-03">
+    <h2>David Robinson</h2>
+    <small>OpenAI · Quit · Safety priorities</small>
+    <blockquote>“I agree with other recently departed staff that the companies building this technology aren't being nearly careful enough.”</blockquote>
+    <p>Robinson announced his resignation in an essay about the industry’s approach to AI safety.</p>
+    <footer><time datetime="2026-10-03">2026-10-03</time> <a href="https://www.theatlantic.com/technology/2026/10/openai-safety-team-resignation/688881/">Source</a></footer>
+  </div>
+</article>
+
+<article data-lab="OpenAI" data-year="2026" data-reason="Speaking up" data-outcome="Fired">
+  <aside><a href="#balesni-2026-10-08">Sep–Oct 2026</a></aside>
+  <div id="balesni-2026-10-08">
+    <h2>Mikita Balesni</h2>
+    <small>OpenAI · Fired · Speaking up</small>
+    <blockquote>“I believe we were fired for prioritizing safety over the near-term interests of OpenAI as a corporation”</blockquote>
+    <p>OpenAI denied retaliation and cited rules on sensitive information.</p>
+    <footer><time datetime="2026-10-08">2026-10-08</time>  <a href="https://x.com/balesni/status/2108262814003687745">Source</a> <a href="https://www.investing.com/news/economy-news/openai-says-it-has-fired-three-researchers-for-violating-sensitive-information-policy-4940278">Context</a></footer>
+  </div>
+</article>
+
+<article data-lab="OpenAI" data-year="2026" data-reason="Speaking up" data-outcome="Fired">
+  <aside><a href="#korbak-personal-2026-10-08">Sep–Oct 2026</a></aside>
+  <div id="korbak-personal-2026-10-08">
+    <h2>Tomek Korbak</h2>
+    <small>OpenAI · Fired · Speaking up</small>
+    <blockquote>“For months, I’d been raising safety concerns that we’re losing the ability to monitor what AI agents think, one of our best tools for catching when they misbehave. I believe that was why I was fired.”</blockquote>
+    <p>OpenAI cited rules on sensitive information.</p>
+    <footer><time datetime="2026-10-08">2026-10-08</time> <a href="https://x.com/tomekkorbak/status/2108266859397283953">Source</a> <a href="https://www.cbsnews.com/news/openai-defends-firing-safety-researchers/">Further evidence</a></footer>
+  </div>
+</article>
+
+<article data-lab="OpenAI" data-year="2026" data-reason="Speaking up" data-outcome="Fired">
+  <aside><a href="#wang-2026-10-08">Sep–Oct 2026</a></aside>
+  <div id="wang-2026-10-08">
+    <h2>Jasmine Wang</h2>
+    <small>OpenAI · Fired · Speaking up</small>
+    <blockquote>“The message to everyone still at OpenAI is clear: raise concerns or work closely with outside safety groups, and you could be next, without being told why.”</blockquote>
+    <p>Wang said OpenAI cited email access. She disputed that explanation and warned of a chilling effect on safety work.</p>
+    <footer><time datetime="2026-10-08">2026-10-08</time> <a href="https://x.com/j_asminewang/status/2108263312291180680">Source</a> <a href="https://www.cbsnews.com/news/openai-defends-firing-safety-researchers/">Further evidence</a></footer>
+  </div>
+</article>
+
+<article data-lab="OpenAI" data-year="2026" data-reason="Loss of control" data-outcome="Quit">
+  <aside><a href="#mccoy-2026-12-04">Reported 2026</a></aside>
+  <div id="mccoy-2026-12-04">
+    <h2>Vie McCoy</h2>
+    <small>OpenAI · Quit · Loss of control</small>
+    <blockquote>“It pains me to say this, but I suspect we are on track for permanent human disempowerment, and I started to get the feeling that my work was no longer helping to make this less likely.”</blockquote>
+    <p>McCoy announced the departure in December. The last day is unclear.</p>
+    <footer><time datetime="2026-12-04">2026-12-04</time>  <a href="https://x.com/viemccoy/status/2128999039001915859">Source</a> <a href="https://aisafetydatabase.org/quotes-resignations.html">Context</a></footer>
+  </div>
+</article>
+
+<article data-lab="Google" data-year="2026" data-reason="Pace of development" data-outcome="Quit">
+  <aside><a href="#klingner-2026-12-10">Reported 2026</a></aside>
   <div id="klingner-2026-12-10">
     <h2>Jeff Klingner</h2>
-    <small>Google · Resignation</small>
-    <blockquote>“When AI is used to improve AI, things move faster than we can handle.”</blockquote>
-    <footer> <a href="https://whyileftgoogle.ai/">Source</a> <a href="https://aisafetydatabase.org/quotes-resignations.html">Context</a></footer>
+    <small>Google · Quit · Pace of development</small>
+    <blockquote>“I have resigned from my position at Google, because the company broke its promise not to develop AI for autonomous weapons and because I am alarmed about the reckless pace of AI development at Google and the other frontier labs.”</blockquote>
+    <p>Klingner published his letter in December without giving his last day.</p>
+    <footer><time datetime="2026-12-10">2026-12-10</time>  <a href="https://whyileftgoogle.ai/">Source</a> <a href="https://aisafetydatabase.org/quotes-resignations.html">Context</a></footer>
   </div>
 </article>
 </main>
+<section id="other"><h2>Outside the count</h2>
+<details><summary>Safety advocacy and public statements</summary><p>These statements address safeguards or risks. They do not establish why someone left.</p><article>
+<aside><a href="#altman-2023-05-30"><time datetime="2023-05-30">2023-05-30</time></a></aside>
+<div id="altman-2023-05-30">
+<h2>Sam Altman, Demis Hassabis &amp; Dario Amodei</h2>
+<small>OpenAI, Google DeepMind &amp; Anthropic · Among the signers</small>
+<blockquote>“Mitigating the risk of extinction from AI should be a global priority alongside other societal-scale risks such as pandemics and nuclear war.”</blockquote>
+<footer> <a href="https://safe.ai/work/press-release-ai-risk">Source</a></footer>
+</div>
+</article><article>
+<aside><a href="#dragan-2024-05-17"><time datetime="2024-05-17">2024-05-17</time></a></aside>
+<div id="dragan-2024-05-17">
+<h2>Anca Dragan, Helen King &amp; Allan Dafoe</h2>
+<small>Google DeepMind · Safety framework</small>
+<blockquote>“Today, we are introducing our Frontier Safety Framework — a set of protocols for proactively identifying future AI capabilities that could cause severe harm”</blockquote>
+<footer> <a href="https://deepmind.google/blog/introducing-the-frontier-safety-framework/">Source</a></footer>
+</div>
+</article><article>
+<aside><a href="#hilton-2024-06-04"><time datetime="2024-06-04">2024-06-04</time></a></aside>
+<div id="hilton-2024-06-04">
+<h2>Jacob Hilton, Daniel Kokotajlo, Ramana Kumar, Neel Nanda, William Saunders, Carroll Wainwright &amp; Daniel Ziegler</h2>
+<small>OpenAI &amp; Google DeepMind · Joint letter with six anonymous signers</small>
+<blockquote>“That the company will not retaliate against current and former employees who publicly share risk-related confidential information after other processes have failed.”</blockquote>
+<footer> <a href="https://righttowarn.ai/">Source</a></footer>
+</div>
+</article><article>
+<aside><a href="#sutskever-2024-06-19"><time datetime="2024-06-19">2024-06-19</time></a></aside>
+<div id="sutskever-2024-06-19">
+<h2>Ilya Sutskever, Daniel Gross &amp; Daniel Levy</h2>
+<small>Safe Superintelligence · Founding statement</small>
+<blockquote>“We plan to advance capabilities as fast as possible while making sure our safety always remains ahead.”</blockquote>
+<footer> <a href="https://ssi.inc/">Source</a></footer>
+</div>
+</article><article>
+<aside><a href="#hinton-2025-10-22"><time datetime="2025-10-22">2025-10-22</time></a></aside>
+<div id="hinton-2025-10-22">
+<h2>Geoffrey Hinton &amp; Yoshua Bengio</h2>
+<small>Statement on Superintelligence · Among the signers</small>
+<blockquote>“We call for a prohibition on the development of superintelligence, not lifted before there is broad scientific consensus that it will be done safely and controllably, and strong public buy-in.”</blockquote>
+<footer> <a href="https://superintelligence-statement.org/en">Source</a> <a href="https://www.axios.com/2025/10/22/superintelligence-ai-pause-yoshua-bengio">Context</a></footer>
+</div>
+</article><article>
+<aside><a href="#hubinger-2026-11-23"><time datetime="2026-11-23">2026-11-23</time></a></aside>
+<div id="hubinger-2026-11-23">
+<h2>Evan Hubinger</h2>
+<small>Anthropic · Proposal for regulatory oversight</small>
+<blockquote>“advocating for regulators to have blocking authority over internal deployments of new frontier models.”</blockquote>
+<footer> <a href="https://www.lesswrong.com/posts/HE3Styo9vpk7m8zi4/evhub-s-shortform?commentId=7wDTwjeRuPfvukqWK">Source</a></footer>
+</div>
+</article></details>
+<details><summary>Career moves and warnings around departures</summary><p>These statements include career changes, warnings without an explicit reason for leaving and a joint letter from three people already counted individually.</p><article>
+<aside><a href="#amodei-2021-05-28"><time datetime="2021-05-28">2021-05-28</time></a></aside>
+<div id="amodei-2021-05-28">
+<h2>Dario Amodei</h2>
+<small>OpenAI → Anthropic · Founding mission</small>
+<blockquote>“Anthropic’s goal is to make the fundamental research advances that will let us build more capable, general, and reliable AI systems”</blockquote>
+<p>Fellow founders Daniela Amodei, Tom Brown, Jack Clark, Jared Kaplan, Sam McCandlish and Chris Olah also left OpenAI. Amodei speaks for himself here.</p>
+<footer> <a href="https://www.anthropic.com/news/anthropic-raises-124-million-to-build-more-reliable-general-ai-systems">Source</a> <a href="https://stanfordtechreview.com/articles/anthropic-s1-founder-llc-seven-founders-class-f">Context</a></footer>
+</div>
+</article><article>
+<aside><a href="#schulman-2024-08-06"><time datetime="2024-08-06">2024-08-06</time></a></aside>
+<div id="schulman-2024-08-06">
+<h2>John Schulman</h2>
+<small>OpenAI · Resignation</small>
+<blockquote>“This choice stems from my desire to deepen my focus on AI alignment”</blockquote>
+<p>Schulman said he had OpenAI’s support for alignment research.</p>
+<footer> <a href="https://x.com/johnschulman2/status/1820610863499509855">Source</a> <a href="https://threadreaderapp.com/thread/1820610863499509855.html">Mirror</a></footer>
+</div>
+</article><article>
+<aside><a href="#brundage-2024-10-23"><time datetime="2024-10-23">2024-10-23</time></a></aside>
+<div id="brundage-2024-10-23">
+<h2>Miles Brundage</h2>
+<small>OpenAI · Departure statement</small>
+<blockquote>“In short, neither OpenAI nor any other frontier lab is ready, and the world is also not ready.”</blockquote>
+<footer> <a href="https://milesbrundage.substack.com/p/why-im-leaving-openai-and-what-im">Source</a></footer>
+</div>
+</article><article>
+<aside><a href="#amodei-2024-11-11"><time datetime="2024-11-11">2024-11-11</time></a></aside>
+<div id="amodei-2024-11-11">
+<h2>Dario Amodei</h2>
+<small>OpenAI → Anthropic · Looking back on leaving</small>
+<blockquote>“How can safety not just be something we say because it helps with recruiting.”</blockquote>
+<footer> <a href="https://lexfridman.com/?p=6075">Source</a></footer>
+</div>
+</article><article>
+  <aside><time>2024-12-01</time></aside>
+  <div id="campbell"><h2>Rosie Campbell</h2>
+    <small>OpenAI · Team dissolution</small>
+    <blockquote>“after Miles’s departure and the dissolution of the AGI Readiness team, I believe I can pursue this more effectively externally”</blockquote>
+    <p>Campbell was referring to her goal of safe and beneficial AGI.</p>
+    <footer><a href="https://www.rosiecampbell.xyz/p/leaving-openai">Source</a> <a href="https://selekoa.org/claim/lg-gs-campbell-openai-departure-2024">Excerpts</a></footer>
+  </div>
+</article>
+<article id="y2026">
+<aside><a href="#sharma-2026-02-09"><time datetime="2026-02-09">2026-02-09</time></a></aside>
+<div id="sharma-2026-02-09">
+<h2>Mrinank Sharma</h2>
+<small>Anthropic · Resignation letter</small>
+<blockquote>“Throughout my time here, I’ve repeatedly seen how hard it is to truly let our values govern our actions”</blockquote>
+<footer> <a href="https://globalnews.ca/news/11664538/anthropic-ai-safety-researcher-mrinank-sharma-quits-concerns/">Source</a></footer>
+</div>
+</article><article>
+  <aside><time>2026-09-14</time></aside>
+  <div id="chughtai"><h2>Bilal Chughtai</h2>
+    <small>Google DeepMind · Warning after leaving</small>
+    <blockquote>“Alignment is the problem of preventing this, and is both difficult and unsolved.”</blockquote>
+    <p>Chughtai warned of losing control of advanced AI. He did not explicitly say this prompted his departure.</p>
+    <footer><a href="https://x.com/bilalchughtai_/status/2099592489023734085">Source</a> <a href="https://zamantika.com/bilalchughtai_/status/2099592489023734085">Mirror</a></footer>
+  </div>
+</article>
+<article>
+<aside><a href="#korbak-2026-10-08"><time datetime="2026-10-08">2026-10-08</time></a></aside>
+<div id="korbak-2026-10-08">
+<h2>Tomek Korbak, Jasmine Wang &amp; Mikita Balesni</h2>
+<small>OpenAI · Joint letter after dismissal</small>
+<blockquote>“We do not believe the path to superintelligence can be navigated safely if the people closest to the risks can no longer work in high-trust, high-bandwidth ways with each other and with third parties.”</blockquote>
+<p>OpenAI cited violations of its rules for sensitive information.</p>
+<footer> <a href="https://mikitabalesni.com/letter/letter.pdf">Source</a> <a href="https://www.cbsnews.com/news/openai-defends-firing-safety-researchers/">Context</a></footer>
+</div>
+</article></details>
+<details><summary>Deployment and commercial policy</summary><p>These disputes concern specific uses of AI, including advertising and military contracts.</p><article>
+<aside><a href="#hitzig-2026-02-11"><time datetime="2026-02-11">2026-02-11</time></a></aside>
+<div id="hitzig-2026-02-11">
+<h2>Zoë Hitzig</h2>
+<small>OpenAI · Resignation over ChatGPT advertising</small>
+<blockquote>“This week confirmed my slow realization that OpenAI seems to have stopped asking the questions I’d joined to help answer.”</blockquote>
+<footer> <a href="https://arstechnica.com/information-technology/2026/02/openai-researcher-quits-over-fears-that-chatgpt-ads-could-manipulate-users/">Source</a></footer>
+</div>
+</article><article>
+<aside><a href="#kalinowski-2026-03-07"><time datetime="2026-03-07">2026-03-07</time></a></aside>
+<div id="kalinowski-2026-03-07">
+<h2>Caitlin Kalinowski</h2>
+<small>OpenAI · Resignation over the Pentagon agreement</small>
+<blockquote>“But surveillance of Americans without judicial oversight and lethal autonomy without human authorization are lines that deserved more deliberation than they got.”</blockquote>
+<footer> <a href="https://www.linkedin.com/posts/ckalinowski_i-resigned-from-openai-i-care-deeply-about-share-7436085772010586112-DoNk/">Source</a></footer>
+</div>
+</article><article>
+<aside><a href="#turner-2026-07-15"><time datetime="2026-07-15">2026-07-15</time></a></aside>
+<div id="turner-2026-07-15">
+<h2>Alex Turner</h2>
+<small>Google DeepMind · Resignation over the Pentagon agreement</small>
+<blockquote>“At that point, I couldn’t stay at Google in good conscience, so I left.”</blockquote>
+<footer> <a href="https://turntrout.com/why-i-left-google-deepmind">Source</a></footer>
+</div>
+</article></details>
+<details><summary>Workplace and governance disputes</summary><p>The excerpts do not identify model safety or alignment as the reason for departure.</p><article id="y2020">
+<aside><a href="#gebru-2020-12-03"><time datetime="2020-12-03">2020-12-03</time></a></aside>
+<div id="gebru-2020-12-03">
+<h2>Timnit Gebru</h2>
+<small>Google · Disputed departure</small>
+<blockquote>“I was fired by @JeffDean for my email to Brain women and Allies.”</blockquote>
+<p>Google said she resigned.</p>
+<footer> <a href="https://techcrunch.com/2020/12/03/googles-co-lead-of-ethical-ai-team-says-she-was-fired-for-sending-an-email/">Source</a> <a href="https://techcrunch.com/2021/02/19/google-fires-top-ai-ethics-researcher-margaret-mitchell/">Context</a></footer>
+</div>
+</article><article id="y2021">
+<aside><a href="#mitchell-2021-02-19"><time datetime="2021-02-19">2021-02-19</time></a></aside>
+<div id="mitchell-2021-02-19">
+<h2>Margaret Mitchell</h2>
+<small>Google · Dismissal</small>
+<blockquote>“It is my hope that speaking out will lead to one more step on the path of ethical AI.”</blockquote>
+<p>Google cited conduct and security violations.</p>
+<footer> <a href="https://techcrunch.com/2021/02/19/google-fires-top-ai-ethics-researcher-margaret-mitchell/">Source</a></footer>
+</div>
+</article><article>
+<aside><a href="#krueger-2024-05-22"><time datetime="2024-05-22">2024-05-22</time></a></aside>
+<div id="krueger-2024-05-22">
+<h2>Gretchen Krueger</h2>
+<small>OpenAI · Resignation</small>
+<blockquote>“We need to do more to improve foundational things like decision-making processes; accountability; transparency”</blockquote>
+<footer> <a href="https://x.com/GretchenMarina/status/1793403475260551517">Source</a> <a href="https://www.webpronews.com/openai-loses-another-researcher-who-raises-more-concerns-about-company/">Context</a></footer>
+</div>
+</article></details></section>
+<script src="chart.js"></script>
 </html>
