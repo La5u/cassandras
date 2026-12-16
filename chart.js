@@ -1,12 +1,19 @@
-const entries = [...document.querySelectorAll('main article')];
+const timeline = [...document.querySelectorAll('main article')];
+const entries = timeline.filter(entry => entry.dataset.outcome);
+const names = entry => entry.querySelector('h2').textContent.split(/, | & /);
+const people = new Set(timeline.flatMap(names));
+const statements = document.querySelectorAll('main blockquote').length;
+document.querySelector('#summary').textContent =
+  `${people.size} people · ${statements} statements ↓`;
 const years = [...new Set(entries.map(entry => entry.dataset.year))].sort();
 const grid = document.querySelector('#grid');
 const hint = document.querySelector('#hint');
 const instruction = hint.textContent;
-const fired = entries.filter(entry => entry.dataset.outcome === 'Fired').length;
+const fired = entries.filter(entry => entry.dataset.outcome === 'Fired').flatMap(names).length;
+const departures = entries.flatMap(names).length;
 document.querySelector('#totals').textContent =
-  `${entries.length} people · ${entries.length - fired} quit · ${fired} fired`;
-grid.style.gridTemplateColumns = `minmax(6rem,1.8fr) repeat(${years.length},1fr)`;
+  `${departures} departures · ${departures - fired} quit · ${fired} fired`;
+grid.style.gridTemplateColumns = `minmax(5rem,1.8fr) repeat(${years.length},1fr)`;
 
 function cell(label, kind) {
   const box = document.createElement('div');
@@ -28,9 +35,19 @@ for (const concern of new Set(entries.map(entry => entry.dataset.reason))) {
       const link = document.createElement('a');
       link.href = '#' + entry.querySelector('div').id;
       link.className = 'dot ' + outcome.toLowerCase();
+      if (entry.dataset.link) {
+        link.classList.add(entry.dataset.link === 'Mixed reasons' ? 'mixed' : 'unclear');
+      }
+      const count = names(entry).length;
+      if (count > 1) {
+        link.classList.add('group');
+        const badge = document.createElement('span');
+        badge.textContent = count;
+        link.append(badge);
+      }
       link.dataset.lab = lab;
       const label = [entry.querySelector('h2').textContent, lab, outcome,
-        entry.querySelector('aside').textContent, reason].join(' · ');
+        entry.querySelector('aside').textContent, reason, entry.dataset.link].filter(Boolean).join(' · ');
       link.setAttribute('aria-label', label);
       link.onfocus = link.onmouseenter = () => hint.textContent = label;
       link.onblur = link.onmouseleave = () => hint.textContent = instruction;
