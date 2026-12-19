@@ -15,22 +15,13 @@ function names(entry) {
 const people = new Set(timeline.flatMap(names));
 const statements = document.querySelectorAll('main blockquote').length;
 document.querySelector('#summary').textContent =
-  `${people.size} named people including signers · ${statements} statements ↓`;
+  `${people.size} people incl. signers · ${statements} statements ↓`;
 const grid = document.querySelector('#grid');
 const hint = document.querySelector('#hint');
 const instruction = hint.textContent;
-const grouping = document.querySelector('#grouping');
-const dates = document.querySelector('#dates');
+const broader = document.querySelector('#broader');
 const zoom = document.querySelector('#zoom');
 const day = 86400000;
-const roles = new Map([
-  ['Founders', 'Founders'],
-  ['Executive', 'Executives'],
-  ['Lead', 'Team leads'],
-  ['Policy', 'Policy & advisory'],
-  ['Research', 'Research'],
-  ['Engineering', 'Engineering & security']
-]);
 const format = ms => new Date(ms).toLocaleDateString('en-GB', {
   timeZone: 'UTC', day: 'numeric', month: 'short', year: 'numeric'
 });
@@ -47,26 +38,13 @@ function interval(value) {
   return {start, end, label};
 }
 
-function point(entry) {
-  const {basis, date, band, reason} = entry.dataset;
-  const statement = entry.querySelector('footer time').dateTime;
-  const published = dates.value === 'statement';
-  const period = interval(published ? statement : date);
-  const description = published ? 'Statement' : basis;
-  const label = description === 'Period' ? period.label : description + ' · ' + period.label;
-  return {entry, ...period, label, lane: grouping.value === 'band' ? roles.get(band) : reason,
-    reported: ['Reported', 'Announced', 'Notice'].includes(description)};
-}
-
-const earliest = Math.min(...entries.map(entry => Number(entry.dataset.date.slice(0, 4))));
-const latest = Math.max(...entries.flatMap(entry => [
-  Number(entry.dataset.date.split('/').pop().slice(0, 4)),
-  Number(entry.querySelector('footer time').dateTime.slice(0, 4))
-]));
+const departures = entries.flatMap(entry => names(entry).map(name => ({
+  name, entry, ...interval(entry.dataset.date)
+})));
+const yearOf = ms => new Date(ms).getUTCFullYear();
+const earliest = yearOf(Math.min(...departures.map(p => p.start)));
+const latest = yearOf(Math.max(...departures.map(p => p.end)));
 for (let year = earliest; year <= latest; year++) zoom.add(new Option(String(year)));
-for (const entry of entries) {
-  entry.querySelector('aside a').textContent = point(entry).label;
-}
 
 function element(parent, tag, className, text = '') {
   const node = document.createElement(tag);
@@ -76,102 +54,60 @@ function element(parent, tag, className, text = '') {
   return node;
 }
 
-function drawMark(track, item, y) {
-  const {entry, label, reported, x, left, right} = item;
-  const {lab, outcome, link, reason, role} = entry.dataset;
-  if (left !== right) {
-    const bar = element(track, 'span', 'range');
-    bar.dataset.lab = lab;
-    Object.assign(bar.style, {left: left + 'px', width: (right - left) + 'px', top: y + 'px'});
-  }
-  const dot = element(track, 'a', 'dot ' + outcome.toLowerCase());
-  dot.href = '#' + entry.querySelector('div').id;
-  dot.dataset.lab = lab;
-  dot.style.left = x + 'px';
-  dot.style.top = y + 'px';
-  if (reported) dot.classList.add('reported');
-  if (left !== right) dot.classList.add('approximate');
-  if (link) dot.classList.add(link === 'Mixed reasons' ? 'mixed' : 'unclear');
-  if (names(entry).length > 1) {
-    dot.classList.add('group');
-    element(dot, 'span', '', names(entry).length);
-  }
-  const details = [entry.querySelector('h2').textContent, label, lab, role, outcome, reason, link]
-    .filter(Boolean).join(' · ');
-  dot.setAttribute('aria-label', details);
-  dot.onfocus = dot.onmouseenter = () => hint.textContent = details;
-  dot.onblur = dot.onmouseleave = () => hint.textContent = instruction;
-}
-
 function render() {
   const year = Number(zoom.value);
-  const from = Date.UTC(year || earliest, 0);
-  const until = Date.UTC((year || latest) + 1, 0);
-  const items = entries.map(point).filter(p => p.end >= from && p.start < until);
-  const count = status => items.filter(p => p.entry.dataset.outcome === status)
-    .reduce((n, p) => n + names(p.entry).length, 0);
-  const fired = count('Fired');
-  const quit = count('Quit');
+  const items = departures.filter(p => (broader.checked || !p.entry.dataset.link) &&
+    (!year || (yearOf(p.start) <= year && yearOf(p.end) >= year)));
+  const fired = items.filter(p => p.entry.dataset.outcome === 'Fired').length;
   document.querySelector('#totals').textContent =
-    `${quit + fired} departures · ${quit} quit · ${fired} fired`;
-  document.querySelector('#method').textContent = dates.value === 'statement'
-    ? 'Each mark uses the publication date of the featured quote or joint letter.'
-    : 'A small dot below a mark signals an approximate date. Bars span the interval around its midpoint. Underlined marks use a notice, announcement or report date. Year views include overlapping ranges.';
-  hint.textContent = instruction;
+    `${items.length} departures · ${items.length - fired} quit · ${fired} fired`;
   grid.replaceChildren();
-  function row(title) {
-    const container = element(grid, 'div', 'row');
-    element(container, 'span', '', title);
-    return element(container, 'div', 'track');
+  hint.textContent = instruction;
+  if (!items.length) {
+    grid.style.height = '0';
+    hint.textContent = 'No matching departures recorded for this year.';
+    return;
   }
-  const axis = row(year || 'Year');
-  const width = axis.getBoundingClientRect().width;
+  const first = year || yearOf(Math.min(...items.map(p => p.start)));
+  const from = Date.UTC(first, 0);
+  const until = Date.UTC((year || latest) + 1, 0);
+  const width = grid.getBoundingClientRect().width;
   const scale = ms => width * (ms - from) / (until - from);
-  const ticks = [];
-  if (year) {
-    const step = width < 240 ? 3 : width < 480 ? 2 : 1;
-    for (let m = 0; m < 12; m += step) {
-      const ms = Date.UTC(year, m);
-      ticks.push([ms, format(ms).slice(3, 6)]);
-    }
-  } else {
-    const step = width < 260 ? 2 : 1;
-    for (let y = earliest; y <= latest; y += step) ticks.push([Date.UTC(y, 0), y]);
+  const step = year ? (width < 480 ? 2 : 1) : Math.ceil((latest - first + 1) * 44 / width);
+  for (let i = 0; i < (year ? 12 : latest - first + 1); i += step) {
+    const ms = year ? Date.UTC(year, i) : Date.UTC(first + i, 0);
+    const tick = element(grid, 'span', 'tick', year ? format(ms).slice(3, 6) : first + i);
+    tick.style.left = scale(ms) + 'px';
   }
-  function guides(track) {
-    for (const [ms, label] of ticks) {
-      const tick = element(track, 'span', 'tick');
-      tick.style.left = scale(ms) + 'px';
-      if (track === axis) element(tick, 'b', '', label);
+
+  // Pack from the baseline up without moving anyone along the time axis.
+  const ends = [];
+  for (const {entry, name, start, end, label} of items.sort((a,b) => a.start - b.start)) {
+    const left = scale(Math.max(start, from));
+    const right = scale(Math.min(end, until - day));
+    const x = (left + right) / 2;
+    const free = ends.findIndex(edge => edge <= Math.min(left - 2, x - 12));
+    const level = free < 0 ? ends.length : free;
+    ends[level] = Math.max(right + 2, x + 12);
+    const bottom = (16 + level * 24) + 'px';
+    if (left < right) {
+      const line = element(grid, 'span', 'range');
+      Object.assign(line.style, {left: left + 'px', width: (right - left) + 'px', bottom});
     }
+    const {lab, outcome, link, reason, basis} = entry.dataset;
+    const dot = element(grid, 'a', 'dot ' + outcome.toLowerCase());
+    dot.href = '#' + entry.querySelector('div').id;
+    Object.assign(dot.style, {left: x + 'px', bottom});
+    const date = basis === 'Period' ? label : basis + ' ' + label;
+    const details = [name, lab, outcome, date, reason, link].filter(Boolean).join(' · ');
+    dot.setAttribute('aria-label', details);
+    dot.onfocus = dot.onmouseenter = () => hint.textContent = details;
+    dot.onblur = dot.onmouseleave = () => hint.textContent = instruction;
   }
-  guides(axis);
-  const lanes = grouping.value === 'band' ? roles.values() : new Set(entries.map(e => e.dataset.reason));
-  for (const lane of lanes) {
-    const points = items.filter(p => p.lane === lane);
-    if (!points.length) continue;
-    const track = row(lane);
-    guides(track);
-    // Keep x fixed. Pack intersecting date ranges into the first free track in their row.
-    for (const p of points) {
-      p.left = scale(Math.max(p.start, from));
-      p.right = scale(Math.min(p.end, until - day));
-      p.x = (p.left + p.right) / 2;
-      p.low = Math.min(p.left - 2, p.x - 15);
-      p.high = Math.max(p.right + 2, p.x + 15);
-    }
-    const ends = [];
-    for (const p of points.sort((a, b) => a.low - b.low)) {
-      const free = ends.findIndex(end => end <= p.low);
-      p.level = free < 0 ? ends.length : free;
-      ends[p.level] = p.high;
-    }
-    track.style.height = (ends.length * 31 + 14) + 'px';
-    for (const p of points) drawMark(track, p, 22 + p.level * 31);
-  }
+  grid.style.height = (ends.length * 24 + 8) + 'px';
 }
 
-for (const input of [grouping, dates, zoom]) input.onchange = render;
+broader.onchange = zoom.onchange = render;
 let previousWidth = grid.getBoundingClientRect().width;
 new ResizeObserver(([{contentRect}]) => {
   if (previousWidth === contentRect.width) return;
