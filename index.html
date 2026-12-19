@@ -25,15 +25,22 @@ input { margin:0 .4rem 0 0; vertical-align:middle }
 figure:not([data-view="points"]) .symbol,figure:not([data-view="line"]) .series,
 figure[data-view="line"] .legend [data-lab] { display:none }
 .series:before { content:""; display:inline-block; width:1rem; vertical-align:middle; border-top:2px solid; margin-right:.4rem }
-.guide { position:absolute; width:100%; border-top:1px solid #0002; pointer-events:none }
-.guide span { position:absolute; right:calc(100% + .4rem); transform:translateY(-50%); font-size:.75rem }
+.guide { height:0; position:absolute; width:100%; border-top:1px solid #0002; pointer-events:none }
 #grid svg { position:absolute; width:100%; height:100%; overflow:visible; pointer-events:none }
 .month { position:absolute; bottom:0; height:100%; display:flex; flex-direction:column-reverse; align-items:center }
 .month:hover,.month:focus-visible { background:#0001 }
 .segment { background:var(--ink); width:78%; max-width:42px }
 .point { position:absolute; width:7px; height:7px; background:black; transform:translateY(50%); border-radius:50% }
 #grid { margin:1.25rem 1rem 2rem; position:relative; border-bottom:1px solid }
-figure:not([data-view="points"]) #grid { margin-left:1.55rem }
+figure:not([data-view="points"]) .plot { overflow-x:auto; margin:0 0 .4rem; scrollbar-width:thin }
+figure:not([data-view="points"]) #grid { margin-left:1.55rem; min-width:var(--minimum) }
+.guide span { transform:translateY(-50%); font-size:.75rem; position:sticky; left:0; display:block; width:max-content; background:white; padding:0 3px; margin-left:-1.55rem; z-index:1 }
+#hint a { display:inline-block; padding:.15rem .4rem }
+#grid .selected { outline:1px solid }
+#grid .month.selected { background:#0001 }
+.legend [data-lab] { cursor:pointer; padding:.15rem 0; border:none; font:inherit; background:none; color:var(--ink); font-weight:600 }
+.legend [aria-pressed=true] { text-decoration:underline; text-underline-offset:.25em }
+#grid .dim { opacity:.15 }
 .tick { position:absolute; top:100%; padding-top:.35rem; transform:translateX(-50%); font-size:.8rem }
 .tick:before { content:""; position:absolute; left:50%; top:0; height:4px; border-left:1px solid }
 [data-lab="Anthropic"] { --ink:#b24320 }
@@ -41,7 +48,6 @@ figure:not([data-view="points"]) #grid { margin-left:1.55rem }
 [data-lab="Google"],[data-lab="Google DeepMind"] { --ink:#345eb2 }
 [data-lab="xAI"] { --ink:#501576 }
 .legend { display:flex; flex-wrap:wrap; gap:.3rem 1rem; margin:.6rem 0 }
-.legend [data-lab] { color:var(--ink); font-weight:600 }
 .legend [data-lab]:before { content:""; display:inline-block; width:.9em; border-top:3px solid; vertical-align:middle; margin-right:.35em }
 .dot { position:absolute; transform:translate(-50%,50%); display:grid; place-items:center; width:24px; height:24px; border-radius:50% }
 .symbol:before { content:""; display:inline-block; vertical-align:middle; margin-right:.4rem; --ink:black }
@@ -76,6 +82,10 @@ main header { margin:1.5rem 0 1rem }
   output { min-height:4.5em }
 }
 </style>
+<noscript>
+  <style>figure,.controls { display:none }</style>
+  <p>All accounts are shown, including mixed and unclear reasons. Enable JavaScript for filters and charts.</p>
+</noscript>
 <header>
   <h1>Cassandras</h1>
   <p>Resignations and dismissals linked to AI safety, according to employees.</p>
@@ -94,28 +104,28 @@ main header { margin:1.5rem 0 1rem }
 </header>
 <figure data-view="points">
   <figcaption><h2>Departures over AI safety</h2><span id="totals" aria-live="polite"></span></figcaption>
-  <div id="grid" role="group" aria-label="Departures by date"></div>
+  <div class="plot"><div id="grid" role="group" aria-label="Departures by date"></div></div>
   <div class="legend">
     <span class="series">Departures per month</span>
     <span data-lab="OpenAI">OpenAI</span><span data-lab="Anthropic">Anthropic</span>
     <span data-lab="Google">Google / DeepMind</span><span data-lab="xAI">xAI</span>
     <span class="symbol">Resigned</span><span class="symbol fired">Fired</span>
   </div>
-  <output id="hint">Select a marker to read the account.</output>
+  <output id="hint">Select a marker to read the account. Select a company to highlight it.</output>
   <details><summary>Which departures count?</summary>
-    <p>The default view includes people who described AI safety or alignment as a main reason for leaving or being dismissed. Some employers dispute those accounts. The checkbox adds cases where safety was secondary or its role was unclear.</p>
-    <p>When the departure date is unknown, the label identifies the notice, announcement or report date used instead. For a month or week, the marker sits at the midpoint. Monthly charts count each person once, using that same midpoint for ranges. Empty months mean no recorded departures. A line on the timeline connects people in the same documented group. Other markers stack only to avoid overlap.</p>
+    <p>We use the departing person’s account, including consultants such as Jeffrey Ladish. The default includes anyone who identified AI safety or alignment as a major reason, even alongside other reasons. This includes leaving to pursue safety research. An employer’s disagreement does not change the classification. Details give competing accounts where available. The checkbox adds secondary or unclear motives.</p>
+    <p>Dates refer to departures unless labeled as estimates, notices or announcements. “Around” marks an estimated month. For a month or week, the marker sits at the midpoint. Monthly charts count each person once, using that same midpoint for ranges. Empty months mean no recorded departures. A line on the timeline connects people in the same documented group. Other markers stack only to avoid overlap. Select a company in the legend to highlight its markers or bars. Totals stay the same.</p>
   </details>
 </figure>
 <main>
 <header id="timeline"><h2>Timeline</h2><small>Click a quote for its source. Open Details for the AI safety issue and the evidence linking it to the departure.</small></header>
-<article id="gebru-2020-12-03" data-lab="Google" data-link="Mixed reasons" data-outcome="Fired" data-date="2020-12-02" data-basis="Disputed departure" data-role="Ethical AI co-lead" data-reason="Language model risks">
+<article id="gebru-2020-12-03" data-lab="Google" data-link="Mixed reasons" data-outcome="Fired" data-date="2020-12-02" data-basis="Dismissal" data-role="Ethical AI co-lead" data-reason="Language model risks">
   <div class="row" id="y2020">
     <aside>
       <strong><img src="icons/google.svg" width="17" height="17" alt="">Google</strong>
       <h2>Timnit Gebru</h2>
       <div>Ethical AI co-lead</div>
-      <a href="#gebru-2020-12-03">Fired (disputed) · <time datetime="2020-12-02">2 Dec 2020</time></a>
+      <a href="#gebru-2020-12-03">Fired · <time datetime="2020-12-02">2 Dec 2020</time></a>
     </aside>
     <div>
       <blockquote><a href="https://www.democracynow.org/2026/10/1/timnit_gebru_ai">“one of the reasons I got fired, is for writing a paper outlining the dangers of large language models.”</a></blockquote>
@@ -134,7 +144,7 @@ main header { margin:1.5rem 0 1rem }
       <strong><img src="icons/openai.svg" width="17" height="17" alt="">OpenAI</strong>
       <h2>Dario Amodei + 6 others</h2>
       <div>Anthropic founding group</div>
-      <a href="#amodei-2021-05-28">Resigned · <span>Announced</span> Dec 2020</a>
+      <a href="#amodei-2021-05-28">Resigned · <span>Announced</span> <time datetime="2020-12">Dec 2020</time></a>
     </aside>
     <div>
       <blockquote><a href="https://www.anthropic.com/news/anthropic-raises-124-million-to-build-more-reliable-general-ai-systems">“Anthropic’s goal is to make the fundamental research advances that will let us build more capable, general, and reliable AI systems”</a></blockquote>
@@ -169,7 +179,7 @@ main header { margin:1.5rem 0 1rem }
       <strong><img src="icons/anthropic.svg" width="17" height="17" alt="">Anthropic</strong>
       <h2>Jeffrey Ladish</h2>
       <div>Information security consultant</div>
-      <a href="#ladish-2026-09-29">Resigned · Oct 2022</a>
+      <a href="#ladish-2026-09-29">Resigned · <time datetime="2022-10">Oct 2022</time></a>
     </aside>
     <div>
       <blockquote><a href="https://www.youtube.com/watch?v=HmocBOMAkVw&amp;t=50s">“I left Anthropic because it seemed like we needed actual government oversight of AI development.”</a></blockquote>
@@ -180,23 +190,22 @@ main header { margin:1.5rem 0 1rem }
   </div>
 </article>
 
-<article id="hinton-2023-05-01" data-lab="Google" data-outcome="Resigned" data-reason="Speaking up" data-date="2023-05-01" data-role="Vice president and engineering fellow" data-basis="Reported">
+<article id="hinton-2023-05-01" data-lab="Google" data-outcome="Resigned" data-reason="Speaking up" data-date="2023-04" data-role="Vice president and engineering fellow" data-basis="Period">
   <div class="row">
     <aside>
       <strong><img src="icons/google.svg" width="17" height="17" alt="">Google</strong>
       <h2>Geoffrey Hinton</h2>
       <div>Vice president and engineering fellow</div>
-      <a href="#hinton-2023-05-01">Resigned · <span>Reported</span> 1 May 2023</a>
+      <a href="#hinton-2023-05-01">Resigned · <time datetime="2023-04">Apr 2023</time></a>
     </aside>
     <div>
-      <blockquote><a href="https://www.abc.net.au/news/2023-05-03/geoffrey-hinton-godfather-of-ai-quits-google-with-danger-warning/102297868">“I left so that I could talk about the dangers of AI without considering how this impacts Google”</a></blockquote>
+      <blockquote><a href="https://x.com/geoffreyhinton/status/1652993570721210372">“I left so that I could talk about the dangers of AI without considering how this impacts Google”</a></blockquote>
       <details><summary>Details</summary>
-        <p>Hinton said Google had acted responsibly. He wanted to speak freely about AI risks.</p><small>Speaking up</small><footer><a href="https://www.cs.toronto.edu/~hinton/bio.html">Background</a></footer>
+        <p>Hinton said on May 1 that he left to speak freely about AI risks. In a later interview he also cited his age and dated his departure to the end of April.</p><small>Speaking up</small><footer><a href="https://www.cs.toronto.edu/~hinton/bio.html">Background</a> <a href="https://www.abc.net.au/news/2023-05-03/geoffrey-hinton-godfather-of-ai-quits-google-with-danger-warning/102297868">ABC coverage</a> <a href="https://groups.inf.ed.ac.uk/aics_history/AICSCSHistory_Interview005_GeoffreyHinton_publish.pdf#page=1">Interview and date</a></footer>
       </details>
     </div>
   </div>
 </article>
-
 
 <article id="saunders-2024-09-17" data-lab="OpenAI" data-outcome="Resigned" data-reason="Safety priorities" data-date="2024-02" data-role="Interpretability lead" data-basis="Period">
   <div class="row">
@@ -204,17 +213,16 @@ main header { margin:1.5rem 0 1rem }
       <strong><img src="icons/openai.svg" width="17" height="17" alt="">OpenAI</strong>
       <h2>William Saunders</h2>
       <div>Interpretability lead</div>
-      <a href="#saunders-2024-09-17">Resigned · Feb 2024</a>
+      <a href="#saunders-2024-09-17">Resigned · <time datetime="2024-02">Feb 2024</time></a>
     </aside>
     <div>
-      <blockquote><a href="https://www.judiciary.senate.gov/imo/media/doc/2024-09-17_pm_-_testimony_-_saunders.pdf">“I resigned from OpenAI because I lost faith that by themselves they will make responsible decisions about AGI.”</a></blockquote>
+      <blockquote><a href="https://www.judiciary.senate.gov/imo/media/doc/2024-09-17_pm_-_testimony_-_saunders.pdf#page=2">“I resigned from OpenAI because I lost faith that by themselves they will make responsible decisions about AGI.”</a></blockquote>
       <details><summary>Details</summary>
-        <p>Saunders questioned whether OpenAI could make responsible decisions about artificial general intelligence without outside oversight.</p><small>Safety priorities</small><footer><span>Published <time datetime="2024-09-17">17 Sep 2024</time></span>  <a href="https://time.com/6985866/openai-whistleblowers-interview-google-deepmind/">Further evidence</a> <a href="https://calltolead.org/">Role</a></footer>
+        <p>Saunders questioned whether OpenAI could make responsible decisions about artificial general intelligence without outside oversight.</p><small>Safety priorities</small><footer><span>Published <time datetime="2024-09-17">17 Sep 2024</time></span>  <a href="https://time.com/6985866/openai-whistleblowers-interview-google-deepmind/">Further evidence</a> <a href="https://calltolead.org/">Role</a> <a href="https://www.techtarget.com/news/Former-OpenAI-associates-fear-AGI-lack-of-US-AI-policy/847065/">Hearing coverage</a></footer>
       </details>
     </div>
   </div>
 </article>
-
 
 <article id="kokotajlo-2024-06-04" data-lab="OpenAI" data-outcome="Resigned" data-reason="Safety priorities" data-date="2024-04" data-role="AI governance researcher" data-basis="Period">
   <div class="row">
@@ -222,7 +230,7 @@ main header { margin:1.5rem 0 1rem }
       <strong><img src="icons/openai.svg" width="17" height="17" alt="">OpenAI</strong>
       <h2>Daniel Kokotajlo</h2>
       <div>AI governance researcher</div>
-      <a href="#kokotajlo-2024-06-04">Resigned · Apr 2024</a>
+      <a href="#kokotajlo-2024-06-04">Resigned · <time datetime="2024-04">Apr 2024</time></a>
     </aside>
     <div>
       <blockquote><a href="https://x.com/DKokotajlo67142/status/1797994238468407380">“In April, I resigned from OpenAI after losing confidence that the company would behave responsibly in its attempt to build artificial general intelligence”</a></blockquote>
@@ -233,18 +241,18 @@ main header { margin:1.5rem 0 1rem }
   </div>
 </article>
 
-<article id="aschenbrenner" data-link="Mixed reasons" data-lab="OpenAI" data-outcome="Fired" data-date="2024-04" data-basis="Period" data-role="Superalignment researcher" data-reason="Model security">
+<article id="aschenbrenner" data-lab="OpenAI" data-outcome="Fired" data-date="2024-04" data-basis="Period" data-role="Superalignment researcher" data-reason="Model security">
   <div class="row">
     <aside>
       <strong><img src="icons/openai.svg" width="17" height="17" alt="">OpenAI</strong>
       <h2>Leopold Aschenbrenner</h2>
       <div>Superalignment researcher</div>
-      <a href="#aschenbrenner">Fired · Apr 2024</a>
+      <a href="#aschenbrenner">Fired · <time datetime="2024-04">Apr 2024</time></a>
     </aside>
     <div>
       <blockquote><a href="https://www.dwarkesh.com/p/leopold-aschenbrenner">“The reason I bring this up is that when I was fired, it was very made explicit that the security memo was a major reason for my being fired.”</a></blockquote>
       <details><summary>Details</summary>
-        <p>Aschenbrenner said his memo warned that foreign actors could steal model weights or key research secrets. He said the warning contributed to his firing and disputed allegations that he leaked sensitive information.</p><small>Model security · Mixed reasons</small><footer><span>Published <time datetime="2024-06-04">4 Jun 2024</time></span>  <a href="https://www.theinformation.com/articles/openai-researchers-including-ally-of-sutskever-fired-for-alleged-leaking/">Reporting</a></footer>
+        <p>Aschenbrenner said his memo warned that foreign actors could steal model weights or key research secrets. He said the memo was a major reason for his firing and disputed allegations that he leaked sensitive information.</p><small>Model security</small><footer><span>Published <time datetime="2024-06-04">4 Jun 2024</time></span>  <a href="https://www.theinformation.com/articles/openai-researchers-including-ally-of-sutskever-fired-for-alleged-leaking/">Reporting</a></footer>
       </details>
     </div>
   </div>
@@ -256,7 +264,7 @@ main header { margin:1.5rem 0 1rem }
       <strong><img src="icons/openai.svg" width="17" height="17" alt="">OpenAI</strong>
       <h2>Ilya Sutskever</h2>
       <div>Co-founder and chief scientist</div>
-      <a href="#sutskever-exit">Resigned · <span>Announced</span> 14 May 2024</a>
+      <a href="#sutskever-exit">Resigned · <span>Announced</span> <time datetime="2024-05-14">14 May 2024</time></a>
     </aside>
     <div>
       <blockquote><a href="https://x.com/ilyasut/status/1790517460594266508">“I’m confident that OpenAI will build AGI that is both safe and beneficial”</a></blockquote>
@@ -273,23 +281,24 @@ main header { margin:1.5rem 0 1rem }
       <strong><img src="icons/openai.svg" width="17" height="17" alt="">OpenAI</strong>
       <h2>Gretchen Krueger</h2>
       <div>Policy researcher</div>
-      <a href="#krueger-2024-05-22">Resigned · <span>Notice</span> 14 May 2024</a>
+      <a href="#krueger-2024-05-22">Resigned · <span>Notice</span> <time datetime="2024-05-14">14 May 2024</time></a>
     </aside>
     <div>
-      <blockquote><a href="https://x.com/GretchenMarina/status/1793403475260551517">“We need to do more to improve foundational things like decision-making processes; accountability; transparency”</a></blockquote>
+      <blockquote><a href="https://x.com/GretchenMarina/status/1793403478158836140">“We need to do more to improve foundational things like decision-making processes; accountability; transparency”</a></blockquote>
       <details><summary>Details</summary>
-        <p>Krueger called for greater accountability in how AI companies use their own technology and address harm to rights, equality and the environment.</p><small>Oversight · Mixed reasons</small><footer><span>Published <time datetime="2024-05-22">22 May 2024</time></span>  <a href="https://www.webpronews.com/openai-loses-another-researcher-who-raises-more-concerns-about-company/">Context</a><a href="https://threadreaderapp.com/user/GretchenMarina">Thread</a> <a href="https://futurism.com/the-byte/openai-cryptic-warning">Policy concerns</a></footer>
+        <p>Krueger called for greater accountability in how AI companies use their own technology and address harm to rights, equality and the environment.</p><small>Oversight · Mixed reasons</small><footer><span>Published <time datetime="2024-05-22">22 May 2024</time></span>  <a href="https://www.sfchronicle.com/tech/article/another-openai-employee-resigns-19473222.php">Context</a> <a href="https://x.com/GretchenMarina/status/1793403475260551517">Thread</a> <a href="https://futurism.com/the-byte/openai-cryptic-warning">Policy concerns</a></footer>
       </details>
     </div>
   </div>
 </article>
+
 <article id="leike-2024-05-17" data-lab="OpenAI" data-outcome="Resigned" data-reason="Safety priorities" data-date="2024-05-15" data-role="Superalignment co-lead" data-basis="Announced">
   <div class="row">
     <aside>
       <strong><img src="icons/openai.svg" width="17" height="17" alt="">OpenAI</strong>
       <h2>Jan Leike</h2>
       <div>Superalignment co-lead</div>
-      <a href="#leike-2024-05-17">Resigned · <span>Announced</span> 15 May 2024</a>
+      <a href="#leike-2024-05-17">Resigned · <span>Announced</span> <time datetime="2024-05-15">15 May 2024</time></a>
     </aside>
     <div>
       <blockquote><a href="https://x.com/janleike/status/1791498184671605209">“But over the past years, safety culture and processes have taken a backseat to shiny products.”</a></blockquote>
@@ -300,27 +309,22 @@ main header { margin:1.5rem 0 1rem }
   </div>
 </article>
 
-
-
-
-
-<article id="schulman-2024-08-06" data-lab="OpenAI" data-link="Mixed reasons" data-outcome="Resigned" data-reason="Safety research" data-date="2024-08-06" data-role="OpenAI co-founder" data-basis="Announced">
+<article id="schulman-2024-08-06" data-lab="OpenAI" data-outcome="Resigned" data-reason="Safety research" data-date="2024-08-06" data-role="OpenAI co-founder" data-basis="Announced">
   <div class="row">
     <aside>
       <strong><img src="icons/openai.svg" width="17" height="17" alt="">OpenAI</strong>
       <h2>John Schulman</h2>
       <div>OpenAI co-founder</div>
-      <a href="#schulman-2024-08-06">Resigned · <span>Announced</span> 6 Aug 2024</a>
+      <a href="#schulman-2024-08-06">Resigned · <span>Announced</span> <time datetime="2024-08-06">6 Aug 2024</time></a>
     </aside>
     <div>
       <blockquote><a href="https://x.com/johnschulman2/status/1820610863499509855">“This choice stems from my desire to deepen my focus on AI alignment”</a></blockquote>
       <details><summary>Details</summary>
-        <p>Schulman said he had OpenAI’s support for alignment research.</p><small>Safety research · Mixed reasons</small><footer><a href="https://threadreaderapp.com/thread/1820610863499509855.html">Mirror</a></footer>
+        <p>Schulman wanted to focus on alignment and return to hands-on technical work. He said OpenAI had supported his alignment research.</p><small>Safety research</small><footer><a href="https://threadreaderapp.com/thread/1820610863499509855.html">Mirror</a></footer>
       </details>
     </div>
   </div>
 </article>
-
 
 <article id="brundage-2024-10-23" data-lab="OpenAI" data-link="Mixed reasons" data-outcome="Resigned" data-reason="Safety priorities" data-date="2024-10-25" data-role="Senior advisor for AGI readiness" data-basis="Last day">
   <div class="row">
@@ -328,7 +332,7 @@ main header { margin:1.5rem 0 1rem }
       <strong><img src="icons/openai.svg" width="17" height="17" alt="">OpenAI</strong>
       <h2>Miles Brundage</h2>
       <div>Senior advisor for AGI readiness</div>
-      <a href="#brundage-2024-10-23">Resigned · 25 Oct 2024</a>
+      <a href="#brundage-2024-10-23">Resigned · <time datetime="2024-10-25">25 Oct 2024</time></a>
     </aside>
     <div>
       <blockquote><a href="https://milesbrundage.substack.com/p/why-im-leaving-openai-and-what-im">“readiness to safely, securely, and beneficially develop, deploy, and govern increasingly capable AI systems.”</a></blockquote>
@@ -339,14 +343,13 @@ main header { margin:1.5rem 0 1rem }
   </div>
 </article>
 
-
 <article id="ngo-2024-11-14" data-lab="OpenAI" data-link="Mixed reasons" data-outcome="Resigned" data-reason="Safety priorities" data-date="2024-11" data-role="AI governance researcher" data-basis="Period">
   <div class="row">
     <aside>
       <strong><img src="icons/openai.svg" width="17" height="17" alt="">OpenAI</strong>
       <h2>Richard Ngo</h2>
       <div>AI governance researcher</div>
-      <a href="#ngo-2024-11-14">Resigned · Nov 2024</a>
+      <a href="#ngo-2024-11-14">Resigned · <time datetime="2024-11">Nov 2024</time></a>
     </aside>
     <div>
       <blockquote><a href="https://www.datacenterdynamics.com/en/news/richard-ngo-quits-openai-governance-team-over-concerns-about-departure-from-mission-of-making-agi-go-well/">“how much harder it is to contribute in a robustly positive way to the 'go well' part of the mission, especially when it comes to preventing existential risks to humanity.”</a></blockquote>
@@ -363,7 +366,7 @@ main header { margin:1.5rem 0 1rem }
       <strong><img src="icons/openai.svg" width="17" height="17" alt="">OpenAI</strong>
       <h2>Steven Adler</h2>
       <div>Product safety lead</div>
-      <a href="#adler-2025-01-27">Resigned · Nov 2024</a>
+      <a href="#adler-2025-01-27">Resigned · <time datetime="2024-11">Nov 2024</time></a>
     </aside>
     <div>
       <blockquote><a href="https://committees.parliament.uk/oralevidence/18133/html/">“When my manager left the company, our team disbanded and it became clear that to stay at OpenAI would mean working on things I did not believe in, rather than a safety-oriented role.”</a></blockquote>
@@ -380,17 +383,16 @@ main header { margin:1.5rem 0 1rem }
       <strong><img src="icons/openai.svg" width="17" height="17" alt="">OpenAI</strong>
       <h2>Rosie Campbell</h2>
       <div>Policy Frontiers team lead</div>
-      <a href="#campbell">Resigned · 25 Nov 2024 – 1 Dec 2024</a>
+      <a href="#campbell">Resigned · <time datetime="2024-11-25">25 Nov 2024</time> – <time datetime="2024-12-01">1 Dec 2024</time></a>
     </aside>
     <div>
       <blockquote><a href="https://www.rosiecampbell.xyz/p/leaving-openai">“I’ve always been strongly driven by the mission of ensuring safe and beneficial AGI”</a></blockquote>
       <details><summary>Details</summary>
-        <p>Campbell said she could better pursue safe and beneficial artificial general intelligence outside OpenAI after it dissolved the AGI Readiness team.</p><small>Safety research</small><footer><span>Published <time datetime="2024-12-01">1 Dec 2024</time></span>  <a href="https://selekoa.org/claim/lg-gs-campbell-openai-departure-2024">Excerpts</a> <a href="https://nonhumanminds.org/event/studying-ai-empirically/">Background</a></footer>
+        <p>Campbell said she could better pursue safe and beneficial artificial general intelligence outside OpenAI after it dissolved the AGI Readiness team.</p><small>Safety research</small><footer><span>Published <time datetime="2024-12-01">1 Dec 2024</time></span>  <a href="https://selekoa.org/claim/lg-gs-campbell-openai-departure-2024">Excerpts</a> <a href="https://nonhumanminds.org/event/studying-ai-empirically/">Background</a> <a href="https://web.archive.org/web/20261015070741/https://www.rosiecampbell.xyz/p/leaving-openai">Archived essay</a></footer>
       </details>
     </div>
   </div>
 </article>
-
 
 <article id="babuschkin" data-lab="xAI" data-link="Mixed reasons" data-outcome="Resigned" data-date="2025-08-13" data-basis="Last day" data-role="Co-founder" data-reason="Safety research">
   <div class="row">
@@ -398,7 +400,7 @@ main header { margin:1.5rem 0 1rem }
       <strong><img src="icons/xai.svg" width="17" height="17" alt="">xAI</strong>
       <h2>Igor Babuschkin</h2>
       <div>Co-founder</div>
-      <a href="#babuschkin">Resigned · 13 Aug 2025</a>
+      <a href="#babuschkin">Resigned · <time datetime="2025-08-13">13 Aug 2025</time></a>
     </aside>
     <div>
       <blockquote><a href="https://x.com/ibab/status/1955741698690322585">“I want to continue on my mission to bring about AI that’s safe and beneficial to humanity.”</a></blockquote>
@@ -415,17 +417,16 @@ main header { margin:1.5rem 0 1rem }
       <strong><img src="icons/xai.svg" width="17" height="17" alt="">xAI</strong>
       <h2>Devin Kim</h2>
       <div>Member of technical staff</div>
-      <a href="#kim-2026-10-16">Fired · 15 Sep 2025</a>
+      <a href="#kim-2026-10-16">Fired · <time datetime="2025-09-15">15 Sep 2025</time></a>
     </aside>
     <div>
       <blockquote><a href="https://hearinghearings.nyc/hearings/committee-on-technology-continuing-discussion-about-the-risks-posed-by-artificial-intelligence-2026-10-16/">“In September 2025, he fired me the same week I was scheduled to present my safety findings to leadership”</a></blockquote>
       <details><summary>Details</summary>
-        <p>Kim alleges retaliation for raising concerns about Grok safeguards. He filed suit in 2026. <a href="https://fortune.com/2026/12/18/elon-musk-xai-engineer-grok-ai-safety-lawsuit/">Fortune revisited his testimony on December 18</a>.</p><small>Speaking up</small><footer><span>Published <time datetime="2026-10-16">16 Oct 2026</time></span>  <a href="https://news.bloomberglaw.com/litigation/former-xai-staffer-says-he-was-fired-for-questioning-grok-safety">Context</a> <a href="https://assets.alm.com/0e/36/f54e4dcb4b3fac8185558dec28a1/2026-06-08-complaint-devin-kim-v-xai-and-spacex-1.pdf#page=5">Background</a></footer>
+        <p>Kim alleges retaliation for raising concerns about Grok safeguards. He filed suit in 2026. <a href="https://fortune.com/2026/12/18/elon-musk-xai-engineer-grok-ai-safety-lawsuit/">Fortune revisited his testimony on December 18</a>.</p><small>Speaking up</small><footer><span>Published <time datetime="2026-10-16">16 Oct 2026</time></span>  <a href="https://news.bloomberglaw.com/litigation/former-xai-staffer-says-he-was-fired-for-questioning-grok-safety">Context</a> <a href="https://assets.alm.com/0e/36/f54e4dcb4b3fac8185558dec28a1/2026-06-08-complaint-devin-kim-v-xai-and-spacex-1.pdf#page=4">Complaint</a></footer>
       </details>
     </div>
   </div>
 </article>
-
 
 <article id="hunter-torricke" data-lab="Google DeepMind" data-link="Mixed reasons" data-outcome="Resigned" data-reason="Societal readiness" data-date="2025-10" data-role="Communications and marketing lead" data-basis="Period">
   <div class="row">
@@ -433,7 +434,7 @@ main header { margin:1.5rem 0 1rem }
       <strong><img src="icons/deepmind.svg" width="17" height="17" alt="">Google DeepMind</strong>
       <h2>Dex Hunter-Torricke</h2>
       <div>Communications and marketing lead</div>
-      <a href="#hunter-torricke">Resigned · Oct 2025</a>
+      <a href="#hunter-torricke">Resigned · <time datetime="2025-10">Oct 2025</time></a>
     </aside>
     <div>
       <blockquote><a href="https://dexhuntertorricke.substack.com/p/another-future-is-possible">“A society that prevails in the AI arms race while its institutions and values corrode and its citizens rage has lost everything.”</a></blockquote>
@@ -450,7 +451,7 @@ main header { margin:1.5rem 0 1rem }
       <strong><img src="icons/anthropic.svg" width="17" height="17" alt="">Anthropic</strong>
       <h2>Mrinank Sharma</h2>
       <div>Former safeguards research lead</div>
-      <a href="#sharma-2026-02-09">Resigned · 9 Feb 2026</a>
+      <a href="#sharma-2026-02-09">Resigned · <time datetime="2026-02-09">9 Feb 2026</time></a>
     </aside>
     <div>
       <blockquote><a href="https://storage.courtlistener.com/recap/gov.uscourts.rid.63685/gov.uscourts.rid.63685.4.14.pdf#page=18">“I also felt that the company was out of its integrity because I believed it had not communicated sufficiently honestly about its approach to safety and the changes to its commitments.”</a></blockquote>
@@ -467,12 +468,12 @@ main header { margin:1.5rem 0 1rem }
       <strong><img src="icons/openai.svg" width="17" height="17" alt="">OpenAI</strong>
       <h2>Zoë Hitzig</h2>
       <div>Economist and researcher</div>
-      <a href="#hitzig-2026-02-11">Resigned · 9 Feb 2026</a>
+      <a href="#hitzig-2026-02-11">Resigned · <time datetime="2026-02-09">9 Feb 2026</time></a>
     </aside>
     <div>
-      <blockquote><a href="https://www.thebureauinvestigates.com/stories/2026-12-01/google-to-roll-out-ads-on-gemini-and-use-chat-data-for-targeting">“Advertising built on that archive creates a potential for manipulating users in ways we don’t have the tools to understand, let alone prevent.”</a></blockquote>
+      <blockquote><a href="https://www.nytimes.com/2026/02/11/opinion/openai-ads-chatgpt.html">“Advertising built on that archive creates a potential for manipulating users in ways we don’t have the tools to understand, let alone prevent.”</a></blockquote>
       <details><summary>Details</summary>
-        <p>Hitzig was referring to the personal information people share with ChatGPT. She warned that targeting ads using these conversations could exploit users’ trust.</p><small>Deployment</small><footer><span>Published <time datetime="2026-02-11">11 Feb 2026</time></span> <a href="https://www.nytimes.com/2026/02/11/opinion/openai-ads-chatgpt.html">Original essay</a> <a href="https://arstechnica.com/information-technology/2026/02/openai-researcher-quits-over-fears-that-chatgpt-ads-could-manipulate-users/">Resignation coverage</a></footer>
+        <p>Hitzig was referring to the personal information people share with ChatGPT. She warned that targeting ads using these conversations could exploit users’ trust.</p><small>Deployment</small><footer><span>Published <time datetime="2026-02-11">11 Feb 2026</time></span> <a href="https://www.thebureauinvestigates.com/stories/2026-12-01/google-to-roll-out-ads-on-gemini-and-use-chat-data-for-targeting">Quote in context</a> <a href="https://arstechnica.com/information-technology/2026/02/openai-researcher-quits-over-fears-that-chatgpt-ads-could-manipulate-users/">Resignation coverage</a></footer>
       </details>
     </div>
   </div>
@@ -484,12 +485,12 @@ main header { margin:1.5rem 0 1rem }
       <strong><img src="icons/openai.svg" width="17" height="17" alt="">OpenAI</strong>
       <h2>Caitlin Kalinowski</h2>
       <div>Head of robotics and consumer hardware</div>
-      <a href="#kalinowski-2026-03-07">Resigned · <span>Announced</span> 7 Mar 2026</a>
+      <a href="#kalinowski-2026-03-07">Resigned · <span>Announced</span> <time datetime="2026-03-07">7 Mar 2026</time></a>
     </aside>
     <div>
-      <blockquote><a href="https://www.linkedin.com/posts/ckalinowski_i-resigned-from-openai-i-care-deeply-about-share-7436085772010586112-DoNk/">“But surveillance of Americans without judicial oversight and lethal autonomy without human authorization are lines that deserved more deliberation than they got.”</a></blockquote>
+      <blockquote><a href="https://x.com/kalinowski007/status/2030320074121478618">“But surveillance of Americans without judicial oversight and lethal autonomy without human authorization are lines that deserved more deliberation than they got.”</a></blockquote>
       <details><summary>Details</summary>
-        <p>Kalinowski questioned the safeguards against mass surveillance and autonomous use of lethal force in OpenAI’s Pentagon agreement.</p><small>Deployment</small>
+        <p>Kalinowski questioned the safeguards against mass surveillance and autonomous use of lethal force in OpenAI’s Pentagon agreement.</p><small>Deployment</small><footer><a href="https://news.ycombinator.com/item?id=47292381">Reposted statement</a></footer>
       </details>
     </div>
   </div>
@@ -501,12 +502,12 @@ main header { margin:1.5rem 0 1rem }
       <strong><img src="icons/deepmind.svg" width="17" height="17" alt="">Google DeepMind</strong>
       <h2>Alex Turner</h2>
       <div>Research scientist</div>
-      <a href="#turner-2026-07-15">Resigned · Jun 2026</a>
+      <a href="#turner-2026-07-15">Resigned · <time datetime="2026-06">Jun 2026</time></a>
     </aside>
     <div>
       <blockquote><a href="https://turntrout.com/why-i-left-google-deepmind">“Google still signed a deal handing over their AI without restrictions against killer robots or mass AI spying.”</a></blockquote>
       <details><summary>Details</summary>
-        <p>Turner said Google’s Pentagon agreement lacked adequate restrictions on using AI for autonomous weapons and mass surveillance. He cited that decision in explaining why he resigned.</p><small>Deployment</small><footer><span>Published <time datetime="2026-07-15">15 Jul 2026</time></span> <a href="https://nitter.cf/turn_trout">Departure date</a></footer>
+        <p>Turner said Google’s Pentagon agreement lacked adequate restrictions on using AI for autonomous weapons and mass surveillance. He cited that decision in explaining why he resigned.</p><small>Deployment</small><footer><span>Published <time datetime="2026-07-15">15 Jul 2026</time></span> <a href="https://x.com/Turn_Trout/status/2097557335732359491">Departure date</a></footer>
       </details>
     </div>
   </div>
@@ -518,7 +519,7 @@ main header { margin:1.5rem 0 1rem }
       <strong><img src="icons/deepmind.svg" width="17" height="17" alt="">Google DeepMind</strong>
       <h2>Rishub Jain</h2>
       <div>Research engineer</div>
-      <a href="#jain-2026-06-19">Resigned · 19 Jun 2026</a>
+      <a href="#jain-2026-06-19">Resigned · <time datetime="2026-06-19">19 Jun 2026</time></a>
     </aside>
     <div>
       <blockquote><a href="https://storage.courtlistener.com/recap/gov.uscourts.rid.63685/gov.uscourts.rid.63685.4.11.pdf#page=6">“This was a principal reason I decided to leave GDM and found Sampura Research, where I can pursue my oversight research agenda with more dedicated resources than were available to it within GDM.”</a></blockquote>
@@ -528,13 +529,48 @@ main header { margin:1.5rem 0 1rem }
     </div>
   </div>
 </article>
+
+<article id="kalai" data-lab="OpenAI" data-outcome="Resigned" data-reason="Safety research" data-date="2026-07-14" data-role="Research scientist" data-basis="Last day">
+  <div class="row">
+    <aside>
+      <strong><img src="icons/openai.svg" width="17" height="17" alt="">OpenAI</strong>
+      <h2>Adam Tauman Kalai</h2>
+      <div>Research scientist</div>
+      <a href="#kalai">Resigned · <time datetime="2026-07-14">14 Jul 2026</time></a>
+    </aside>
+    <div>
+      <blockquote><a href="https://www.lesswrong.com/posts/BZHEczCfkD7ntC76t/launching-resi-the-institute-for-responsible">“Motivated by this, I recently left OpenAI to cofound the Institute for Responsible Superintelligence”</a></blockquote>
+      <details><summary>Details</summary>
+        <p>Kalai wanted to build a scientific foundation for AI safety as trial and error became riskier. On July 15 he said he had left the previous day. The institute launched in September.</p><small>Safety research</small><footer><a href="https://x.com/adamfungi/status/2077522061304680861">Departure date</a></footer>
+      </details>
+    </div>
+  </div>
+</article>
+
+<article id="chughtai" data-lab="Google DeepMind" data-link="Unclear motive" data-outcome="Resigned" data-reason="Loss of control" data-date="2026-07" data-role="AGI safety and alignment researcher" data-basis="Period">
+  <div class="row">
+    <aside>
+      <strong><img src="icons/deepmind.svg" width="17" height="17" alt="">Google DeepMind</strong>
+      <h2>Bilal Chughtai</h2>
+      <div>AGI safety and alignment researcher</div>
+      <a href="#chughtai">Resigned · <time datetime="2026-07">Jul 2026</time></a>
+    </aside>
+    <div>
+      <blockquote><a href="https://x.com/bilalchughtai_/status/2099592489023734085">“Alignment is the problem of preventing this, and is both difficult and unsolved.”</a></blockquote>
+      <details><summary>Details</summary>
+        <p>Chughtai warned of losing control of advanced AI. He did not explicitly say this prompted his departure.</p><small>Loss of control · Unclear motive</small><footer><a href="https://www.channelnewsasia.com/business/ex-google-deepmind-researcher-adds-warnings-ai-could-kill-all-humans-6385286">Departure month (Reuters)</a></footer>
+      </details>
+    </div>
+  </div>
+</article>
+
 <article id="engels-2026-09-12" data-lab="Google DeepMind" data-outcome="Resigned" data-reason="Oversight" data-date="2026-08" data-role="AGI safety researcher" data-basis="Period">
   <div class="row">
     <aside>
       <strong><img src="icons/deepmind.svg" width="17" height="17" alt="">Google DeepMind</strong>
       <h2>Josh Engels</h2>
       <div>AGI safety researcher</div>
-      <a href="#engels-2026-09-12">Resigned · Aug 2026</a>
+      <a href="#engels-2026-09-12">Resigned · <time datetime="2026-08">Aug 2026</time></a>
     </aside>
     <div>
       <blockquote><a href="https://x.com/JoshAEngels/status/2098890712830169115">“But we don’t currently know how to make sure AIs are safe enough for RSI, and a misaligned RSI loop could be catastrophic.”</a></blockquote>
@@ -551,7 +587,7 @@ main header { margin:1.5rem 0 1rem }
       <strong><img src="icons/anthropic.svg" width="17" height="17" alt="">Anthropic</strong>
       <h2>Joe Benton</h2>
       <div>Safety researcher</div>
-      <a href="#benton-2026-09-11">Resigned · Aug 2026</a>
+      <a href="#benton-2026-09-11">Resigned · <time datetime="2026-08">Aug 2026</time></a>
     </aside>
     <div>
       <blockquote><a href="https://jbenton1.substack.com/p/why-i-left-anthropics-safety-team">“An AI company could undergo an intelligence explosion, or lose control of their systems, without the public ever knowing. I don’t think that is acceptable.”</a></blockquote>
@@ -562,13 +598,30 @@ main header { margin:1.5rem 0 1rem }
   </div>
 </article>
 
-<article id="mayrhofer" data-lab="Google" data-outcome="Resigned" data-reason="Military use" data-date="2026-08-31" data-role="Principal engineer, Android security" data-basis="Planned last day">
+<article id="zarkesh-2026-12-01" data-lab="Anthropic" data-link="Mixed reasons" data-outcome="Resigned" data-reason="Safety priorities" data-date="2026-08" data-role="Research infrastructure team lead" data-basis="Around">
+  <div class="row">
+    <aside>
+      <strong><img src="icons/anthropic.svg" width="17" height="17" alt="">Anthropic</strong>
+      <h2>Shaya Zarkesh</h2>
+      <div>Research infrastructure team lead</div>
+      <a href="#zarkesh-2026-12-01">Resigned · Around <time datetime="2026-08">Aug 2026</time></a>
+    </aside>
+    <div>
+      <blockquote><a href="https://x.com/shaya_zarkesh/status/2127832540467933197">“I quit Anthropic a few months ago, in part because I no longer felt confident that the world was better off because Anthropic existed.”</a></blockquote>
+      <details><summary>Details</summary>
+        <p>Zarkesh questioned whether competing to build advanced AI makes its development safer. In his November 26 essay, he dated his departure to about three months earlier.</p><small>Safety priorities · Mixed reasons</small><footer><a href="https://shayazarkesh.org/essays/the-paradox-of-competitive-altruism">Essay</a> <a href="https://sfstandard.com/2026/12/12/ai-resignations-viral-posts/">Reporting</a></footer>
+      </details>
+    </div>
+  </div>
+</article>
+
+<article id="mayrhofer" data-lab="Google" data-outcome="Resigned" data-reason="Military use" data-date="2026-08-31" data-role="Principal engineer, Android security" data-basis="End of notice">
   <div class="row">
     <aside>
       <strong><img src="icons/google.svg" width="17" height="17" alt="">Google</strong>
       <h2>René Mayrhofer</h2>
       <div>Principal engineer, Android security</div>
-      <a href="#mayrhofer">Resigned · Planned last day 31 Aug 2026</a>
+      <a href="#mayrhofer">Resigned · End of notice · <time datetime="2026-08-31">31 Aug 2026</time></a>
     </aside>
     <div>
       <blockquote><a href="https://renemayrhofer.eu/post/leaving-google/">“This deal implies that Google (AI) products will likely be used directly against me and mine. In this recent environment, I don’t see how I could not resign.”</a></blockquote>
@@ -585,7 +638,7 @@ main header { margin:1.5rem 0 1rem }
       <strong><img src="icons/anthropic.svg" width="17" height="17" alt="">Anthropic</strong>
       <h2>Jacob Coxon</h2>
       <div>Pretraining researcher</div>
-      <a href="#coxon-2026-09-09">Resigned · 9 Sep 2026</a>
+      <a href="#coxon-2026-09-09">Resigned · <time datetime="2026-09-09">9 Sep 2026</time></a>
     </aside>
     <div>
       <blockquote><a href="https://x.com/hilbertspaess/status/2097476196791709843">“Neither company is acting responsibly. They are racing straight to self-improving superintelligence and gambling with our lives.”</a></blockquote>
@@ -602,46 +655,12 @@ main header { margin:1.5rem 0 1rem }
       <strong><img src="icons/anthropic.svg" width="17" height="17" alt="">Anthropic</strong>
       <h2>Gavin Weinberg</h2>
       <div>Researcher</div>
-      <a href="#weinberg-2026-12-07">Resigned · Sep 2026</a>
+      <a href="#weinberg-2026-12-07">Resigned · <time datetime="2026-09">Sep 2026</time></a>
     </aside>
     <div>
       <blockquote><a href="https://x.com/gavinlweinberg/status/2130010968424157291">“In September, I quit. AI companies are letting AI build itself without a good plan to prevent catastrophe.”</a></blockquote>
       <details><summary>Details</summary>
         <p>Weinberg left to push for government oversight of AI systems that help develop their successors.</p><small>Oversight</small><footer><span>Published <time datetime="2026-12-07">7 Dec 2026</time></span>  <a href="https://www.washingtonpost.com/wp-intelligence/ai-tech-brief/2026/12/08/ai-tech-brief-researchers-quit-slow-ai/">Context</a> <a href="https://www.lesswrong.com/posts/GWgDFrBrJtwWKRNQ8/pivots-warnings-and-revealed-preferences">Further evidence</a> <a href="https://inews.co.uk/news/technology/i-quit-anthropic-terrified-ai-kill-us-all-4988888">iNews interview · 19 Dec 2026</a></footer>
-      </details>
-    </div>
-  </div>
-</article>
-
-<article id="chughtai" data-lab="Google DeepMind" data-link="Unclear motive" data-outcome="Resigned" data-reason="Loss of control" data-date="2026-09-14" data-role="AGI safety and alignment researcher" data-basis="Reported">
-  <div class="row">
-    <aside>
-      <strong><img src="icons/deepmind.svg" width="17" height="17" alt="">Google DeepMind</strong>
-      <h2>Bilal Chughtai</h2>
-      <div>AGI safety and alignment researcher</div>
-      <a href="#chughtai">Resigned · <span>Reported</span> 14 Sep 2026</a>
-    </aside>
-    <div>
-      <blockquote><a href="https://x.com/bilalchughtai_/status/2099592489023734085">“Alignment is the problem of preventing this, and is both difficult and unsolved.”</a></blockquote>
-      <details><summary>Details</summary>
-        <p>Chughtai warned of losing control of advanced AI. He did not explicitly say this prompted his departure.</p><small>Loss of control · Unclear motive</small><footer><a href="https://zamantika.com/bilalchughtai_/status/2099592489023734085">Mirror</a></footer>
-      </details>
-    </div>
-  </div>
-</article>
-
-<article id="kalai" data-lab="OpenAI" data-outcome="Resigned" data-reason="Safety research" data-date="2026-09-16" data-role="Research scientist" data-basis="Reported">
-  <div class="row">
-    <aside>
-      <strong><img src="icons/openai.svg" width="17" height="17" alt="">OpenAI</strong>
-      <h2>Adam Tauman Kalai</h2>
-      <div>Research scientist</div>
-      <a href="#kalai">Resigned · <span>Reported</span> 16 Sep 2026</a>
-    </aside>
-    <div>
-      <blockquote><a href="https://www.lesswrong.com/posts/BZHEczCfkD7ntC76t/launching-resi-the-institute-for-responsible">“Motivated by this, I recently left OpenAI to cofound the Institute for Responsible Superintelligence”</a></blockquote>
-      <details><summary>Details</summary>
-        <p>Kalai wanted to build a scientific foundation for AI safety as trial and error became riskier. He announced the institute in September without specifying his last day.</p><small>Safety research</small>
       </details>
     </div>
   </div>
@@ -653,7 +672,7 @@ main header { margin:1.5rem 0 1rem }
       <strong><img src="icons/deepmind.svg" width="17" height="17" alt="">Google DeepMind</strong>
       <h2>Andreas Kirsch</h2>
       <div>Senior research scientist</div>
-      <a href="#kirsch">Resigned · 21 Sep 2026 – 27 Sep 2026</a>
+      <a href="#kirsch">Resigned · <time datetime="2026-09-21">21 Sep 2026</time> – <time datetime="2026-09-27">27 Sep 2026</time></a>
     </aside>
     <div>
       <blockquote><a href="https://frominside.ai/">“The best moment for people to make use of their agency, whether that is speaking out, pivoting to AI safety research, or walking away, that moment is now.”</a></blockquote>
@@ -670,29 +689,12 @@ main header { margin:1.5rem 0 1rem }
       <strong><img src="icons/deepmind.svg" width="17" height="17" alt="">Google DeepMind</strong>
       <h2>Robert O’Callahan</h2>
       <div>Software engineer</div>
-      <a href="#ocallahan">Resigned · 24 Sep 2026</a>
+      <a href="#ocallahan">Resigned · <time datetime="2026-09-24">24 Sep 2026</time></a>
     </aside>
     <div>
       <blockquote><a href="https://robert.ocallahan.org/2026/09/goodbye-google.html">“I firmly believe AI progress is currently far too rapid (and I have doubts about the destination too).”</a></blockquote>
       <details><summary>Details</summary>
         <p>O’Callahan said his team’s work would make AI faster and cheaper. He saw little opportunity to switch to a project that would avoid accelerating AI development.</p><small>Pace of development</small>
-      </details>
-    </div>
-  </div>
-</article>
-
-<article id="robinson-2026-10-03" data-lab="OpenAI" data-outcome="Resigned" data-reason="Safety priorities" data-date="2026-09-28/2026-10-03" data-role="Safety reporting lead" data-basis="Period">
-  <div class="row">
-    <aside>
-      <strong><img src="icons/openai.svg" width="17" height="17" alt="">OpenAI</strong>
-      <h2>David Robinson</h2>
-      <div>Safety reporting lead</div>
-      <a href="#robinson-2026-10-03">Resigned · 28 Sep 2026 – 3 Oct 2026</a>
-    </aside>
-    <div>
-      <blockquote><a href="https://www.theatlantic.com/technology/2026/10/openai-safety-team-resignation/688881/">“I agree with other recently departed staff that the companies building this technology aren't being nearly careful enough.”</a></blockquote>
-      <details><summary>Details</summary>
-        <p>Robinson, who led safety reporting at OpenAI, questioned whether AI companies were taking adequate precautions as they developed more powerful models.</p><small>Safety priorities</small><footer><span>Published <time datetime="2026-10-03">3 Oct 2026</time></span></footer>
       </details>
     </div>
   </div>
@@ -704,7 +706,7 @@ main header { margin:1.5rem 0 1rem }
       <strong><img src="icons/openai.svg" width="17" height="17" alt="">OpenAI</strong>
       <h2>Tomek Korbak + 2 others</h2>
       <div>Safety and alignment team</div>
-      <a href="#korbak-2026-10-08">Fired · 30 Sep 2026</a>
+      <a href="#korbak-2026-10-08">Fired · <time datetime="2026-09-30">30 Sep 2026</time></a>
     </aside>
     <div>
       <blockquote><a href="https://mikitabalesni.com/letter/letter.pdf">“We do not believe the path to superintelligence can be navigated safely if the people closest to the risks can no longer work in high-trust, high-bandwidth ways with each other and with third parties.”</a></blockquote>
@@ -729,9 +731,9 @@ main header { margin:1.5rem 0 1rem }
       <h3>Jasmine Wang</h3>
     </aside>
     <div>
-      <blockquote><a href="https://x.com/j_asminewang/status/2108263312291180680">“The message to everyone still at OpenAI is clear: raise concerns or work closely with outside safety groups, and you could be next, without being told why.”</a></blockquote>
+      <blockquote><a href="https://x.com/j_asminewang/status/2108263319148920838">“The message to everyone still at OpenAI is clear: raise concerns or work closely with outside safety groups, and you could be next, without being told why.”</a></blockquote>
       <details><summary>Details</summary>
-        <p>Wang said OpenAI cited email access. She disputed that explanation and warned of a chilling effect on safety work.</p><footer><span>Published <time datetime="2026-10-08">8 Oct 2026</time></span>  <a href="https://www.cbsnews.com/news/openai-defends-firing-safety-researchers/">Further evidence</a> <a href="https://storage.courtlistener.com/recap/gov.uscourts.rid.63685/gov.uscourts.rid.63685.4.15.pdf#page=6">Declaration</a></footer>
+        <p>In her <a href="https://x.com/j_asminewang/status/2108263312291180680">opening post</a>, Wang said OpenAI cited email access. She disputed that explanation and warned of a chilling effect on safety work.</p><footer><span>Published <time datetime="2026-10-08">8 Oct 2026</time></span>  <a href="https://www.cbsnews.com/news/openai-defends-firing-safety-researchers/">Further evidence</a> <a href="https://storage.courtlistener.com/recap/gov.uscourts.rid.63685/gov.uscourts.rid.63685.4.15.pdf#page=6">Declaration</a></footer>
       </details>
     </div>
   </div>
@@ -748,13 +750,30 @@ main header { margin:1.5rem 0 1rem }
   </div>
 </article>
 
+<article id="robinson-2026-10-03" data-lab="OpenAI" data-outcome="Resigned" data-reason="Safety priorities" data-date="2026-09-28/2026-10-03" data-role="Safety reporting lead" data-basis="Period">
+  <div class="row">
+    <aside>
+      <strong><img src="icons/openai.svg" width="17" height="17" alt="">OpenAI</strong>
+      <h2>David Robinson</h2>
+      <div>Safety reporting lead</div>
+      <a href="#robinson-2026-10-03">Resigned · <time datetime="2026-09-28">28 Sep 2026</time> – <time datetime="2026-10-03">3 Oct 2026</time></a>
+    </aside>
+    <div>
+      <blockquote><a href="https://www.theatlantic.com/technology/2026/10/openai-safety-team-resignation/688881/">“I agree with other recently departed staff that the companies building this technology aren't being nearly careful enough.”</a></blockquote>
+      <details><summary>Details</summary>
+        <p>Robinson, who led safety reporting at OpenAI, questioned whether AI companies were taking adequate precautions as they developed more powerful models.</p><small>Safety priorities</small><footer><span>Published <time datetime="2026-10-03">3 Oct 2026</time></span> <a href="https://attentiontotheunseen.com/2026/10/03/i-quit-openai-because-its-culture-is-broken-the-time-for-trial-and-error-is-over/">Excerpt</a></footer>
+      </details>
+    </div>
+  </div>
+</article>
+
 <article id="liguori" data-lab="Google DeepMind" data-outcome="Resigned" data-date="2026-10-20" data-basis="Last day" data-role="Research engineer" data-reason="Deployment">
   <div class="row">
     <aside>
       <strong><img src="icons/deepmind.svg" width="17" height="17" alt="">Google DeepMind</strong>
       <h2>Sofia Liguori</h2>
       <div>Research engineer</div>
-      <a href="#liguori">Resigned · 20 Oct 2026</a>
+      <a href="#liguori">Resigned · <time datetime="2026-10-20">20 Oct 2026</time></a>
     </aside>
     <div>
       <blockquote><a href="https://stay-human.sofialiguori.com/">“The risks agentic AI poses to society are already here, in our present.”</a></blockquote>
@@ -765,30 +784,13 @@ main header { margin:1.5rem 0 1rem }
   </div>
 </article>
 
-
-<article id="zarkesh-2026-12-01" data-lab="Anthropic" data-link="Mixed reasons" data-outcome="Resigned" data-reason="Safety priorities" data-date="2026-12-01" data-role="Researcher" data-basis="Reported">
-  <div class="row">
-    <aside>
-      <strong><img src="icons/anthropic.svg" width="17" height="17" alt="">Anthropic</strong>
-      <h2>Shaya Zarkesh</h2>
-      <div>Researcher</div>
-      <a href="#zarkesh-2026-12-01">Resigned · <span>Reported</span> 1 Dec 2026</a>
-    </aside>
-    <div>
-      <blockquote><a href="https://x.com/shaya_zarkesh/status/2127832540467933197">“I quit Anthropic a few months ago, in part because I no longer felt confident that the world was better off because Anthropic existed.”</a></blockquote>
-      <details><summary>Details</summary>
-        <p>Zarkesh questioned whether competing to build advanced AI makes its development safer. The date marks his public account.</p><small>Safety priorities · Mixed reasons</small><footer><a href="https://shayazarkesh.org/essays/the-paradox-of-competitive-altruism">Essay</a> <a href="https://sfstandard.com/2026/12/12/ai-resignations-viral-posts/">Reporting</a></footer>
-      </details>
-    </div>
-  </div>
-</article>
-<article id="mccoy-2026-12-04" data-lab="OpenAI" data-outcome="Resigned" data-reason="Loss of control" data-date="2026-12-04" data-role="Researcher" data-basis="Reported">
+<article id="mccoy-2026-12-04" data-lab="OpenAI" data-outcome="Resigned" data-reason="Loss of control" data-date="2026-12-04" data-role="Researcher" data-basis="Announced">
   <div class="row">
     <aside>
       <strong><img src="icons/openai.svg" width="17" height="17" alt="">OpenAI</strong>
       <h2>Vie McCoy</h2>
       <div>Researcher</div>
-      <a href="#mccoy-2026-12-04">Resigned · <span>Reported</span> 4 Dec 2026</a>
+      <a href="#mccoy-2026-12-04">Resigned · <span>Announced</span> <time datetime="2026-12-04">4 Dec 2026</time></a>
     </aside>
     <div>
       <blockquote><a href="https://x.com/viemccoy/status/2128999039001915859">“It pains me to say this, but I suspect we are on track for permanent human disempowerment, and I started to get the feeling that my work was no longer helping to make this less likely.”</a></blockquote>
@@ -799,29 +801,30 @@ main header { margin:1.5rem 0 1rem }
   </div>
 </article>
 
-<article id="klingner-2026-12-10" data-lab="Google" data-outcome="Resigned" data-reason="Pace of development" data-date="2026-12-10" data-role="Senior software engineer" data-basis="Reported">
+<article id="klingner-2026-12-10" data-lab="Google" data-outcome="Resigned" data-reason="Pace of development" data-date="2026-12" data-role="Senior software engineer" data-basis="Period">
   <div class="row">
     <aside>
       <strong><img src="icons/google.svg" width="17" height="17" alt="">Google</strong>
       <h2>Jeff Klingner</h2>
       <div>Senior software engineer</div>
-      <a href="#klingner-2026-12-10">Resigned · <span>Reported</span> 10 Dec 2026</a>
+      <a href="#klingner-2026-12-10">Resigned · <time datetime="2026-12">Dec 2026</time></a>
     </aside>
     <div>
       <blockquote><a href="https://whyileftgoogle.ai/">“I have resigned from my position at Google, because the company broke its promise not to develop AI for autonomous weapons and because I am alarmed about the reckless pace of AI development at Google and the other frontier labs.”</a></blockquote>
       <details><summary>Details</summary>
-        <p>Klingner cited Google’s change in policy on autonomous weapons and the pace of AI development. He published his resignation letter in December without giving his last day.</p><small>Pace of development</small><footer><a href="https://aisafetydatabase.org/quotes-resignations.html">Context</a></footer>
+        <p>Klingner cited Google’s change in policy on autonomous weapons and the pace of AI development. He published his resignation letter in December without giving his last day.</p><small>Pace of development</small><footer><a href="https://aisafetydatabase.org/quotes-resignations.html">Context</a> <a href="https://apnews.com/article/fd1a6e106b8c44c65e6a79ed0a0fbab1">Departure month (AP)</a></footer>
       </details>
     </div>
   </div>
 </article>
+
 <article id="nanda-2026-12-18" data-lab="Google DeepMind" data-outcome="Resigned" data-date="2026-12-18" data-role="Interpretability team lead" data-basis="Resignation" data-reason="Pace of development">
   <div class="row">
     <aside>
       <strong><img src="icons/deepmind.svg" width="17" height="17" alt="">Google DeepMind</strong>
       <h2>Neel Nanda</h2>
       <div>Interpretability team lead</div>
-      <a href="#nanda-2026-12-18">Resigned · 18 Dec 2026</a>
+      <a href="#nanda-2026-12-18">Resigned · <time datetime="2026-12-18">18 Dec 2026</time></a>
     </aside>
     <div>
       <blockquote><a href="https://x.com/NeelNanda5/status/2134011578966216936">“AI is going too fast. We urgently need to slow AI development and speed up safety.”</a></blockquote>

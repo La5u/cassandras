@@ -8,6 +8,51 @@ const instruction = hint.textContent;
 const broader = document.querySelector('#broader');
 const zoom = document.querySelector('#zoom');
 const view = document.querySelector('#view');
+const plot = grid.parentElement;
+const company = lab => lab === 'Google DeepMind' ? 'Google' : lab;
+let highlight = '';
+function emphasize() {
+  for (const button of document.querySelectorAll('.legend button')) {
+    button.setAttribute('aria-pressed', String(button.dataset.lab === highlight));
+  }
+  for (const mark of grid.querySelectorAll('[data-lab]')) {
+    mark.classList.toggle('dim', !!highlight && company(mark.dataset.lab) !== highlight);
+  }
+}
+for (const label of document.querySelectorAll('.legend [data-lab]')) {
+  const button = document.createElement('button');
+  button.dataset.lab = label.dataset.lab;
+  button.textContent = label.textContent;
+  button.onclick = () => {
+    highlight = highlight === button.dataset.lab ? '' : button.dataset.lab;
+    emphasize();
+  };
+  label.replaceWith(button);
+}
+
+function describe(mark, details, prompt) {
+  mark.setAttribute('aria-label', details);
+  let touch = false;
+  mark.onpointerdown = event => touch = event.pointerType !== 'mouse';
+  mark.onfocus = mark.onmouseenter = () => {
+    if (!grid.querySelector('.selected')) hint.textContent = details;
+  };
+  mark.onblur = mark.onmouseleave = () => {
+    if (!grid.querySelector('.selected')) hint.textContent = prompt;
+  };
+  mark.onclick = event => {
+    if (!touch || event.detail === 0 || mark.classList.contains('selected')) {
+      grid.querySelector('.selected')?.classList.remove('selected');
+      hint.textContent = prompt;
+      return;
+    }
+    event.preventDefault();
+    grid.querySelector('.selected')?.classList.remove('selected');
+    mark.classList.add('selected');
+    hint.textContent = details + ' ';
+    element(hint, 'a', '', 'Read account ↓').href = mark.href;
+  };
+}
 const day = 86400000;
 const format = (ms, fields = {day: 'numeric', year: 'numeric'}) => new Date(ms).toLocaleDateString('en-GB', {
   timeZone: 'UTC', month: 'short', ...fields
@@ -48,7 +93,8 @@ function renderMonths(items, first, last, width) {
   for (const {start, end, entry, people} of items) {
     const date = new Date((start + end) / 2);
     const month = months[12 * (date.getUTCFullYear() - first) + date.getUTCMonth()];
-    const {lab, outcome} = entry.dataset;
+    const {outcome} = entry.dataset;
+    const lab = company(entry.dataset.lab);
     month.target ??= entry.id;
     month.count += people.length;
     if (outcome === 'Fired') month.fired += people.length;
@@ -80,7 +126,7 @@ function renderMonths(items, first, last, width) {
     grid.append(svg);
   }
 
-  const prompt = 'Select a month to read its first account.';
+  const prompt = (plot.scrollWidth > plot.clientWidth ? 'Scroll sideways for more months. ' : '') + 'Select a month to read its first account.';
   hint.textContent = prompt;
   months.forEach(({count, fired, companies, target}, i) => {
     if (!count) return;
@@ -90,7 +136,7 @@ function renderMonths(items, first, last, width) {
     const label = format(Date.UTC(first, i), {year: 'numeric'});
     const breakdown = [];
     for (const [lab, total] of [...companies].sort()) {
-      breakdown.push(lab + ' ' + total);
+      breakdown.push((lab === 'Google' ? 'Google / DeepMind' : lab) + ' ' + total);
       if (bars) {
         const part = element(column, 'span', 'segment');
         part.dataset.lab = lab;
@@ -100,17 +146,25 @@ function renderMonths(items, first, last, width) {
     if (!bars) element(column, 'span', 'point').style.bottom = y(count) + 'px';
     const details = [label, count + (count === 1 ? ' departure' : ' departures'),
       (count - fired) + ' resigned', fired + ' fired', ...breakdown].join(' · ');
-    column.setAttribute('aria-label', details);
-    column.onfocus = column.onmouseenter = () => hint.textContent = details;
-    column.onblur = column.onmouseleave = () => hint.textContent = prompt;
+    describe(column, details, prompt);
   });
 }
 
 function render() {
+  draw();
+  emphasize();
+}
+
+function draw() {
   grid.closest('figure').dataset.view = view.value;
+  const available = departures.filter(p => broader.checked || !p.entry.dataset.link);
+  for (const option of zoom.options) {
+    if (option.value) option.disabled = !available.some(p => yearOf(p.start) === Number(option.value));
+  }
+  if (zoom.selectedOptions[0]?.disabled) zoom.value = '';
   const year = Number(zoom.value);
-  const items = departures.filter(p => (broader.checked || !p.entry.dataset.link) &&
-    (!year || (yearOf(p.start) <= year && yearOf(p.end) >= year)));
+  const items = available.filter(p => !year || yearOf(p.start) === year)
+    .sort((a,b) => (a.start + a.end) - (b.start + b.end));
   const visible = new Set(items.map(item => item.entry));
   for (const entry of entries) entry.hidden = !visible.has(entry);
   const count = items.reduce((sum, item) => sum + item.people.length, 0);
@@ -131,21 +185,30 @@ function render() {
   const first = year || yearOf(Math.min(...items.map(p => p.start)));
   const from = Date.UTC(first, 0);
   const until = Date.UTC((year || latest) + 1, 0);
+  const months = 12 * ((year || latest) - first + 1);
+  grid.style.setProperty('--minimum', months * 24 + 'px');
   const width = grid.getBoundingClientRect().width;
+  if (view.value !== 'points') plot.scrollLeft = plot.scrollWidth;
   const scale = ms => width * (ms - from) / (until - from);
+  if (view.value !== 'points') {
+    const stride = year ? (width < 480 ? 2 : 1) : 3;
+    for (let i = 0; i < months; i += stride) {
+      const ms = Date.UTC(first, i);
+      const label = !year && i % 12 === 0 ? yearOf(ms) : format(ms, {});
+      element(grid, 'span', 'tick', label).style.left = (i + .5) * width / months + 'px';
+    }
+    return renderMonths(items, first, year || latest, width);
+  }
   const step = year ? (width < 480 ? 2 : 1) : Math.ceil((latest - first + 1) * 44 / width);
   for (let i = 0; i < (year ? 12 : latest - first + 1); i += step) {
     const ms = year ? Date.UTC(year, i) : Date.UTC(first + i, 0);
     const tick = element(grid, 'span', 'tick', year ? format(ms, {}) : first + i);
-    const monthlyX = year ? (i + .5) * width / 12 : i * width / (latest - first + 1);
-    tick.style.left = (view.value === 'points' ? scale(ms) : monthlyX) + 'px';
+    tick.style.left = scale(ms) + 'px';
   }
-
-  if (view.value !== 'points') return renderMonths(items, first, year || latest, width);
 
   // Pack from the baseline up without moving anyone along the time axis.
   const ends = [];
-  for (const {entry, people, start, end, label} of items.sort((a,b) => a.start - b.start)) {
+  for (const {entry, people, start, end, label} of items) {
     const left = scale(Math.max(start, from));
     const right = scale(Math.min(end, until - day));
     const x = (left + right) / 2;
@@ -153,7 +216,7 @@ function render() {
     let level = 0;
     while (ends.slice(level, level + people.length).some(edge => edge > x - 12)) level++;
     const {lab, outcome, link, reason, basis} = entry.dataset;
-    const date = ['Period', 'Resignation', 'Dismissal'].includes(basis) ? label : basis + ' ' + label;
+    const date = ['Period', 'Resignation', 'Dismissal', 'Last day'].includes(basis) ? label : basis + ' ' + label;
     const bottom = 16 + level * 24;
     if (people.length > 1) {
       const line = element(grid, 'span', 'connector');
@@ -168,9 +231,7 @@ function render() {
       dot.href = '#' + entry.id;
       Object.assign(dot.style, {left: x + 'px', bottom: bottom + i * 24 + 'px'});
       const details = [name, lab, outcome, date, reason, link].filter(Boolean).join(' · ');
-      dot.setAttribute('aria-label', details);
-      dot.onfocus = dot.onmouseenter = () => hint.textContent = details;
-      dot.onblur = dot.onmouseleave = () => hint.textContent = instruction;
+      describe(dot, details, instruction);
     });
   }
   grid.style.height = (ends.length * 24 + 8) + 'px';
@@ -179,19 +240,19 @@ function render() {
 // A saved link should still reach an entry outside the default filter.
 function revealTarget() {
   const entry = document.getElementById(location.hash.slice(1))?.closest('main article');
-  if (!entry) return;
+  if (!entry || !entry.hidden) return;
   if (entry.dataset.link) broader.checked = true;
-  if (entry.hidden) zoom.value = '';
+  if (zoom.value && !entry.dataset.date.startsWith(zoom.value)) zoom.value = '';
   render();
   document.getElementById(location.hash.slice(1)).scrollIntoView();
 }
 window.addEventListener('hashchange', revealTarget);
 broader.onchange = zoom.onchange = view.onchange = render;
-let previousWidth = grid.getBoundingClientRect().width;
+let previousWidth = plot.getBoundingClientRect().width;
 new ResizeObserver(([{contentRect}]) => {
   if (previousWidth === contentRect.width) return;
   previousWidth = contentRect.width;
   render();
-}).observe(grid);
+}).observe(plot);
 render();
 revealTarget();
