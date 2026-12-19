@@ -118,7 +118,7 @@ function render() {
     sum + (item.entry.dataset.outcome === 'Fired' ? item.people.length : 0), 0);
   document.querySelector('#summary').textContent = `${count} departure${count === 1 ? '' : 's'} ↓`;
   document.querySelector('#timeline small').textContent = count
-    ? 'Click a quote to open its source.' : 'No matching departures.';
+    ? 'Click a quote for its source. Open Details for the AI safety issue and the evidence linking it to the departure.' : 'No matching departures.';
   document.querySelector('#totals').textContent =
     `${count} departure${count === 1 ? '' : 's'} · ${count - fired} resigned · ${fired} fired`;
   grid.replaceChildren();
