@@ -7,6 +7,7 @@ const hint = document.querySelector('#hint');
 const instruction = hint.textContent;
 const broader = document.querySelector('#broader');
 const zoom = document.querySelector('#zoom');
+const view = document.querySelector('#view');
 const day = 86400000;
 const format = (ms, fields = {day: 'numeric', year: 'numeric'}) => new Date(ms).toLocaleDateString('en-GB', {
   timeZone: 'UTC', month: 'short', ...fields
@@ -40,7 +41,73 @@ function element(parent, tag, className, text = '') {
   return node;
 }
 
+function renderMonths(items, first, last, width) {
+  const bars = view.value === 'bars';
+  const months = Array.from({length: 12 * (last - first + 1)}, () =>
+    ({count: 0, fired: 0, companies: new Map()}));
+  for (const {start, end, entry, people} of items) {
+    const date = new Date((start + end) / 2);
+    const month = months[12 * (date.getUTCFullYear() - first) + date.getUTCMonth()];
+    const {lab, outcome} = entry.dataset;
+    month.target ??= entry.id;
+    month.count += people.length;
+    if (outcome === 'Fired') month.fired += people.length;
+    month.companies.set(lab, (month.companies.get(lab) || 0) + people.length);
+  }
+
+  const height = 190;
+  const peak = Math.max(...months.map(m => m.count));
+  const step = Math.ceil(peak / 5);
+  const ceiling = Math.ceil(peak / step) * step;
+  const y = count => height * count / ceiling;
+  const slot = width / months.length;
+  grid.style.height = height + 'px';
+  for (let n = 0; n <= ceiling; n += step) {
+    const guide = element(grid, 'div', 'guide');
+    guide.style.bottom = y(n) + 'px';
+    element(guide, 'span', '', n);
+  }
+  if (!bars) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    const line = document.createElementNS(svg.namespaceURI, 'polyline');
+    line.setAttribute('points', months.map((m,i) =>
+      `${(i + .5) * slot},${height - y(m.count)}`).join(' '));
+    line.setAttribute('fill', 'none');
+    line.setAttribute('stroke', 'currentColor');
+    line.setAttribute('stroke-width', '2');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.append(line);
+    grid.append(svg);
+  }
+
+  const prompt = 'Select a month to read its first account.';
+  hint.textContent = prompt;
+  months.forEach(({count, fired, companies, target}, i) => {
+    if (!count) return;
+    const column = element(grid, 'a', 'month');
+    column.href = '#' + target;
+    Object.assign(column.style, {left: i * slot + 'px', width: slot + 'px'});
+    const label = format(Date.UTC(first, i), {year: 'numeric'});
+    const breakdown = [];
+    for (const [lab, total] of [...companies].sort()) {
+      breakdown.push(lab + ' ' + total);
+      if (bars) {
+        const part = element(column, 'span', 'segment');
+        part.dataset.lab = lab;
+        part.style.height = y(total) + 'px';
+      }
+    }
+    if (!bars) element(column, 'span', 'point').style.bottom = y(count) + 'px';
+    const details = [label, count + (count === 1 ? ' departure' : ' departures'),
+      (count - fired) + ' resigned', fired + ' fired', ...breakdown].join(' · ');
+    column.setAttribute('aria-label', details);
+    column.onfocus = column.onmouseenter = () => hint.textContent = details;
+    column.onblur = column.onmouseleave = () => hint.textContent = prompt;
+  });
+}
+
 function render() {
+  grid.closest('figure').dataset.view = view.value;
   const year = Number(zoom.value);
   const items = departures.filter(p => (broader.checked || !p.entry.dataset.link) &&
     (!year || (yearOf(p.start) <= year && yearOf(p.end) >= year)));
@@ -70,8 +137,11 @@ function render() {
   for (let i = 0; i < (year ? 12 : latest - first + 1); i += step) {
     const ms = year ? Date.UTC(year, i) : Date.UTC(first + i, 0);
     const tick = element(grid, 'span', 'tick', year ? format(ms, {}) : first + i);
-    tick.style.left = scale(ms) + 'px';
+    const monthlyX = year ? (i + .5) * width / 12 : i * width / (latest - first + 1);
+    tick.style.left = (view.value === 'points' ? scale(ms) : monthlyX) + 'px';
   }
+
+  if (view.value !== 'points') return renderMonths(items, first, year || latest, width);
 
   // Pack from the baseline up without moving anyone along the time axis.
   const ends = [];
@@ -116,7 +186,7 @@ function revealTarget() {
   document.getElementById(location.hash.slice(1)).scrollIntoView();
 }
 window.addEventListener('hashchange', revealTarget);
-broader.onchange = zoom.onchange = render;
+broader.onchange = zoom.onchange = view.onchange = render;
 let previousWidth = grid.getBoundingClientRect().width;
 new ResizeObserver(([{contentRect}]) => {
   if (previousWidth === contentRect.width) return;
