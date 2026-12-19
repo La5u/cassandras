@@ -1,21 +1,9 @@
-const timeline = [...document.querySelectorAll('main article')];
-const entries = timeline.filter(entry => entry.dataset.outcome);
-// The public roster and earlier entries use different versions of these names.
-const aliases = new Map([
-  ['Christopher Olah', 'Chris Olah'],
-  ['Alexander Turner', 'Alex Turner'],
-  ['Carroll L. Wainwright', 'Carroll Wainwright']
-]);
+const entries = [...document.querySelectorAll('main article[data-outcome]')];
 function names(entry) {
-  const roster = [...entry.querySelectorAll('dd')];
-  const fields = roster.length ? roster : [entry.querySelector('h2')];
-  return fields.flatMap(field => field.textContent.split(/, | & /))
-    .map(name => aliases.get(name) || name);
+  return entry.querySelector('h2').textContent.split(/, | & /);
 }
-const people = new Set(timeline.flatMap(names));
-const statements = document.querySelectorAll('main blockquote').length;
 document.querySelector('#summary').textContent =
-  `${people.size} people incl. signers · ${statements} statements ↓`;
+  `All ${entries.flatMap(names).length} departures ↓`;
 const grid = document.querySelector('#grid');
 const hint = document.querySelector('#hint');
 const instruction = hint.textContent;
