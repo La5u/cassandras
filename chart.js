@@ -163,23 +163,35 @@ function draw() {
   }
   if (zoom.selectedOptions[0]?.disabled) zoom.value = '';
   const year = Number(zoom.value);
-  const items = available.filter(p => !year || yearOf(p.start) === year)
+  const selected = available.filter(p => !year || yearOf(p.start) === year)
     .sort((a,b) => (a.start + a.end) - (b.start + b.end));
-  const visible = new Set(items.map(item => item.entry));
+  const visible = new Set(selected.map(item => item.entry));
   for (const entry of entries) entry.hidden = !visible.has(entry);
-  const count = items.reduce((sum, item) => sum + item.people.length, 0);
-  const fired = items.reduce((sum, item) =>
+  const count = selected.reduce((sum, item) => sum + item.people.length, 0);
+  const fired = selected.reduce((sum, item) =>
     sum + (item.entry.dataset.outcome === 'Fired' ? item.people.length : 0), 0);
   document.querySelector('#summary').textContent = `${count} departure${count === 1 ? '' : 's'} ↓`;
   document.querySelector('#timeline small').textContent = count
     ? 'Click a quote for its source. Open Details for the AI safety issue and the evidence linking it to the departure.' : 'No matching departures.';
   document.querySelector('#totals').textContent =
     `${count} departure${count === 1 ? '' : 's'} · ${count - fired} resigned · ${fired} fired`;
+  const items = selected.filter(p => p.entry.dataset.date.length > 4);
+  const unknown = selected.filter(p => p.entry.dataset.date.length === 4);
+  const note = document.querySelector('#undated');
+  note.hidden = !unknown.length;
+  note.replaceChildren();
+  if (unknown.length) {
+    note.append('Included in totals, month unknown · ');
+    unknown.forEach(({entry, people}, i) => {
+      if (i) note.append(', ');
+      element(note, 'a', '', people.join(' & ') + ' (' + entry.dataset.date + ')').href = '#' + entry.id;
+    });
+  }
   grid.replaceChildren();
   hint.textContent = instruction;
   if (!items.length) {
     grid.style.height = '0';
-    hint.textContent = 'No matching departures recorded for this year.';
+    hint.textContent = count ? 'No confirmed months for this year.' : 'No matching departures recorded for this year.';
     return;
   }
   const first = year || yearOf(Math.min(...items.map(p => p.start)));
