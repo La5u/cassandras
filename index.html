@@ -68,7 +68,7 @@ aside > a:hover { text-decoration:underline }
 .row footer span { width:100% }
 blockquote a { display:block; text-decoration:none }
 blockquote a:hover,blockquote a:focus-visible { text-decoration:underline; text-decoration-thickness:1px }
-main header,section>h2 { margin:1.5rem 0 1rem }
+main header { margin:1.5rem 0 1rem }
 @media(max-width:640px) {
   body { padding-top:1.5rem }
   .row { display:block }
@@ -79,7 +79,7 @@ main header,section>h2 { margin:1.5rem 0 1rem }
 <header>
   <h1>Cassandras</h1>
   <p>Resignations and dismissals linked to AI safety, according to employees.</p>
-  <nav><a href="#timeline" id="summary">Timeline</a><a href="#other">Workplace disputes</a></nav>
+  <nav><a href="#timeline" id="summary">Timeline</a></nav>
   <div class="controls">
     <label><input type="checkbox" id="broader" autocomplete="off">Include mixed and unclear reasons</label>
     <div class="views">
@@ -109,6 +109,25 @@ main header,section>h2 { margin:1.5rem 0 1rem }
 </figure>
 <main>
 <header id="timeline"><h2>Timeline</h2><small>Click a quote to open its source.</small></header>
+<article id="gebru-2020-12-03" data-lab="Google" data-link="Mixed reasons" data-outcome="Fired" data-date="2020-12-02" data-basis="Disputed departure" data-role="Ethical AI co-lead" data-reason="Language model risks">
+  <div class="row" id="y2020">
+    <aside>
+      <strong><img src="icons/google.svg" width="17" height="17" alt="">Google</strong>
+      <h2>Timnit Gebru</h2>
+      <div>Ethical AI co-lead</div>
+      <a href="#gebru-2020-12-03">Fired (disputed) · <time datetime="2020-12-02">2 Dec 2020</time></a>
+    </aside>
+    <div>
+      <blockquote><a href="https://www.democracynow.org/2026/10/1/timnit_gebru_ai">“one of the reasons I got fired, is for writing a paper outlining the dangers of large language models.”</a></blockquote>
+      <details><summary>Details</summary>
+        <p>Gebru initially pointed to an internal email about workplace issues. She later named the paper as a factor too. The chart follows her account of being fired. Google said she resigned.</p>
+        <small>Language model risks · Mixed reasons</small>
+        <footer><span>Interview <time datetime="2026-10-01">1 Oct 2026</time></span> <a href="https://techcrunch.com/2020/12/03/googles-co-lead-of-ethical-ai-team-says-she-was-fired-for-sending-an-email/">Initial account</a> <a href="https://faculty.washington.edu/ebender/papers/Bender-LSA-2024.pdf#page=32">Timeline</a> <a href="https://techcrunch.com/2021/02/19/google-fires-top-ai-ethics-researcher-margaret-mitchell/">Google’s response</a></footer>
+      </details>
+    </div>
+  </div>
+</article>
+
 <article id="amodei-2021-05-28" data-lab="OpenAI" data-link="Unclear motive" data-outcome="Resigned" data-reason="Safety research" data-date="2020-12" data-role="Anthropic founding group" data-basis="Announced">
   <div class="row">
     <aside>
@@ -121,6 +140,24 @@ main header,section>h2 { margin:1.5rem 0 1rem }
       <blockquote><a href="https://www.anthropic.com/news/anthropic-raises-124-million-to-build-more-reliable-general-ai-systems">“Anthropic’s goal is to make the fundamental research advances that will let us build more capable, general, and reliable AI systems”</a></blockquote>
       <details><summary>Names and details</summary>
         <p class="members">Dario Amodei, Daniela Amodei, Tom Brown, Jack Clark, Jared Kaplan, Sam McCandlish &amp; Chris Olah</p><p>OpenAI announced the seven departures internally in December 2020. Dario Amodei later described the new lab’s mission. The other six founders may have had different reasons for leaving.</p><small>Safety research · Unclear motive</small><footer><span>Published <time datetime="2021-05-28">28 May 2021</time></span>  <a href="https://www.theatlantic.com/technology/2026/09/openai-v-anthropic-inside-biggest-rivalry-tech/688819/">Announcement date</a> <a href="https://stanfordtechreview.com/articles/anthropic-s1-founder-llc-seven-founders-class-f">Context</a></footer>
+      </details>
+    </div>
+  </div>
+</article>
+
+<article id="mitchell-2021-02-19" data-lab="Google" data-link="Unclear motive" data-outcome="Fired" data-date="2021-02-19" data-basis="Dismissal" data-role="Ethical AI co-lead" data-reason="Research independence">
+  <div class="row" id="y2021">
+    <aside>
+      <strong><img src="icons/google.svg" width="17" height="17" alt="">Google</strong>
+      <h2>Margaret Mitchell</h2>
+      <div>Ethical AI co-lead</div>
+      <a href="#mitchell-2021-02-19">Fired · <time datetime="2021-02-19">19 Feb 2021</time></a>
+    </aside>
+    <div>
+      <blockquote><a href="https://techcrunch.com/2021/02/19/google-fires-top-ai-ethics-researcher-margaret-mitchell/">“It is my hope that speaking out will lead to one more step on the path of ethical AI.”</a></blockquote>
+      <details><summary>Details</summary>
+        <p>Mitchell challenged the dismissal of her Ethical AI co-lead after a dispute over research on language model risks. She also raised concerns about race and gender inequity. Google said it fired Mitchell for conduct and security violations involving confidential files.</p>
+        <small>Research independence · Unclear motive</small>
       </details>
     </div>
   </div>
@@ -795,40 +832,5 @@ main header,section>h2 { margin:1.5rem 0 1rem }
   </div>
 </article>
 </main>
-<section id="other"><h2>Workplace disputes</h2>
-<p>These accounts concern workplace issues without a clear link to model safety. They stay separate from the chart.</p>
-<article id="gebru-2020-12-03">
-  <div class="row" id="y2020">
-    <aside>
-      <strong><img src="icons/google.svg" width="17" height="17" alt="">Google</strong>
-      <h2>Timnit Gebru</h2>
-      <div>Ethical AI co-lead</div>
-      <a href="#gebru-2020-12-03">Disputed departure · <time datetime="2020-12-03">3 Dec 2020</time></a>
-    </aside>
-    <div>
-      <blockquote><a href="https://techcrunch.com/2020/12/03/googles-co-lead-of-ethical-ai-team-says-she-was-fired-for-sending-an-email/">“I was fired by @JeffDean for my email to Brain women and Allies.”</a></blockquote>
-      <details><summary>Details</summary>
-        <p>Google said she resigned.</p><footer><a href="https://techcrunch.com/2021/02/19/google-fires-top-ai-ethics-researcher-margaret-mitchell/">Context</a></footer>
-      </details>
-    </div>
-  </div>
-</article>
-<article id="mitchell-2021-02-19">
-  <div class="row" id="y2021">
-    <aside>
-      <strong><img src="icons/google.svg" width="17" height="17" alt="">Google</strong>
-      <h2>Margaret Mitchell</h2>
-      <div>Ethical AI co-lead</div>
-      <a href="#mitchell-2021-02-19">Fired · <time datetime="2021-02-19">19 Feb 2021</time></a>
-    </aside>
-    <div>
-      <blockquote><a href="https://techcrunch.com/2021/02/19/google-fires-top-ai-ethics-researcher-margaret-mitchell/">“It is my hope that speaking out will lead to one more step on the path of ethical AI.”</a></blockquote>
-      <details><summary>Details</summary>
-        <p>Google cited conduct and security violations.</p>
-      </details>
-    </div>
-  </div>
-</article>
-</section>
 <script src="chart.js"></script>
 </html>
