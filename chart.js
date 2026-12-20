@@ -165,6 +165,11 @@ function draw() {
   const year = Number(zoom.value);
   const selected = available.filter(p => !year || yearOf(p.start) === year)
     .sort((a,b) => (a.start + a.end) - (b.start + b.end));
+  const labs = new Set(selected.map(item => company(item.entry.dataset.lab)));
+  if (!labs.has(highlight)) highlight = '';
+  for (const button of document.querySelectorAll('.legend button')) {
+    button.hidden = !labs.has(button.dataset.lab);
+  }
   const visible = new Set(selected.map(item => item.entry));
   for (const entry of entries) entry.hidden = !visible.has(entry);
   const count = selected.reduce((sum, item) => sum + item.people.length, 0);
@@ -172,7 +177,7 @@ function draw() {
     sum + (item.entry.dataset.outcome === 'Fired' ? item.people.length : 0), 0);
   document.querySelector('#summary').textContent = `${count} departure${count === 1 ? '' : 's'} ↓`;
   document.querySelector('#timeline small').textContent = count
-    ? 'Click a quote for its source. Open Details for the AI safety issue and the evidence linking it to the departure.' : 'No matching departures.';
+    ? 'Click a quote for its source. Open Details for the AI concern and the evidence linking it to the departure.' : 'No matching departures.';
   document.querySelector('#totals').textContent =
     `${count} departure${count === 1 ? '' : 's'} · ${count - fired} resigned · ${fired} fired`;
   const items = selected.filter(p => p.entry.dataset.date.length > 4);

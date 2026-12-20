@@ -46,6 +46,8 @@ figure:not([data-view="points"]) #grid { margin-left:1.55rem; min-width:var(--mi
 [data-lab="Anthropic"] { --ink:#b24320 }
 [data-lab="OpenAI"] { --ink:#006952 }
 [data-lab="Google"],[data-lab="Google DeepMind"] { --ink:#345eb2 }
+[data-lab="Tesla"] { --ink:#aa163b }
+[data-lab="Stability AI"] { --ink:#006975 }
 [data-lab="Microsoft"] { --ink:#775500 }
 [data-lab="xAI"] { --ink:#501576 }
 .legend { display:flex; flex-wrap:wrap; gap:.3rem 1rem; margin:.6rem 0 }
@@ -85,14 +87,14 @@ main header { margin:1.5rem 0 1rem }
 </style>
 <noscript>
   <style>figure,.controls { display:none }</style>
-  <p>All accounts are shown, including mixed and unclear reasons. Enable JavaScript for filters and charts.</p>
+  <p>All accounts are shown, including mixed or unclear reasons and broader AI ethics. Enable JavaScript for filters and charts.</p>
 </noscript>
 <header>
   <h1>Cassandras</h1>
   <p>Resignations and dismissals linked to AI safety, according to employees.</p>
   <nav><a href="#timeline" id="summary">Timeline</a></nav>
   <div class="controls">
-    <label><input type="checkbox" id="broader" autocomplete="off">Include mixed and unclear reasons</label>
+    <label><input type="checkbox" id="broader" autocomplete="off">Include mixed or unclear reasons and broader AI ethics</label>
     <div class="views">
       <select id="view" aria-label="Chart type">
         <option value="points">Timeline</option>
@@ -110,17 +112,18 @@ main header { margin:1.5rem 0 1rem }
     <span class="series">Departures per month</span>
     <span data-lab="OpenAI">OpenAI</span><span data-lab="Anthropic">Anthropic</span>
     <span data-lab="Google">Google / DeepMind</span><span data-lab="xAI">xAI</span><span data-lab="Microsoft">Microsoft</span>
+    <span data-lab="Tesla">Tesla</span><span data-lab="Stability AI">Stability AI</span>
     <span class="symbol">Resigned</span><span class="symbol fired">Fired</span>
   </div>
   <p id="undated" hidden></p>
   <output id="hint">Select a marker to read the account. Select a company to highlight it.</output>
   <details><summary>Which departures count?</summary>
-    <p>We use the departing person’s account, including consultants such as Jeffrey Ladish. The default includes anyone who identified AI safety or alignment as a major reason, even alongside other reasons. This includes leaving to pursue safety research. An employer’s disagreement does not change the classification. Details give competing accounts where available. The checkbox adds secondary or unclear motives.</p>
+    <p>We use the departing person’s account, including consultants such as Jeffrey Ladish. The default includes anyone who identified AI safety or alignment as a major reason, even alongside other reasons. This includes leaving to pursue safety research. An employer’s disagreement does not change the classification. Details give competing accounts where available. The checkbox adds secondary or unclear motives and broader AI ethics concerns such as the use of copyrighted training data.</p>
     <p>This is a collection of public accounts, not a census. Someone who left two labs counts as two departures. Dates refer to departures unless labeled as estimates, notices, reports or announcements. “Around” marks an estimated month. For a month or week, the marker sits at the midpoint. Monthly charts count each dated departure once, using that same midpoint for ranges. Empty months mean no recorded departures. A line on the timeline connects people in the same documented group. Other markers stack only to avoid overlap. Select a company in the legend to highlight its markers or bars. Totals stay the same.</p>
   </details>
 </figure>
 <main>
-<header id="timeline"><h2>Timeline</h2><small>Click a quote for its source. Open Details for the AI safety issue and the evidence linking it to the departure.</small></header>
+<header id="timeline"><h2>Timeline</h2><small>Click a quote for its source. Open Details for the AI concern and the evidence linking it to the departure.</small></header>
 <article id="gebru-2020-12-03" data-lab="Google" data-link="Mixed reasons" data-outcome="Fired" data-date="2020-12-02" data-basis="Dismissal" data-role="Ethical AI co-lead" data-reason="Language model risks">
   <div class="row" id="y2020">
     <aside>
@@ -209,6 +212,40 @@ main header { margin:1.5rem 0 1rem }
   </div>
 </article>
 
+<article id="bernal" data-lab="Tesla" data-link="Unclear motive" data-outcome="Fired" data-date="2022-02-07/2022-02-13" data-basis="Period" data-role="Driver assistance test operator" data-reason="Driving automation">
+  <div class="row">
+    <aside>
+      <strong><img src="icons/tesla.svg" width="17" height="17" alt="">Tesla</strong>
+      <h2>John Bernal</h2>
+      <div>Driver assistance test operator</div>
+      <a href="#bernal">Fired · <time datetime="2022-02-07">7</time>–<time datetime="2022-02-13">13 Feb 2022</time></a>
+    </aside>
+    <div>
+      <blockquote><a href="https://arstechnica.com/tech-policy/2022/03/tesla-fires-employee-who-posted-youtube-videos-of-full-self-driving-accident/">“I was fired from Tesla in February with my YouTube being cited as the reason why”</a></blockquote>
+      <details><summary>Details</summary>
+        <p>Bernal posted videos of Tesla’s Full Self-Driving beta, including one showing a collision with a bollard. He said managers cited his channel. His termination notice gave no reason. CNBC placed the firing in the second week of February.</p><small>Driving automation · Unclear motive</small><footer><a href="https://www.cnbc.com/2022/03/15/tesla-fired-employee-who-posted-fsd-beta-videos-as-ai-addict-on-youtube.html">Employment records and interview</a></footer>
+      </details>
+    </div>
+  </div>
+</article>
+
+<article id="lemoine" data-lab="Google" data-outcome="Fired" data-date="2022-07-22" data-basis="Reported" data-role="Senior software engineer" data-reason="AI ethics">
+  <div class="row">
+    <aside>
+      <strong><img src="icons/google.svg" width="17" height="17" alt="">Google</strong>
+      <h2>Blake Lemoine</h2>
+      <div>Senior software engineer</div>
+      <a href="#lemoine">Fired · Reported <time datetime="2022-07-22">22 Jul 2022</time></a>
+    </aside>
+    <div>
+      <blockquote><a href="https://arstechnica.com/tech-policy/2022/07/google-fires-engineer-who-claimed-lamda-chatbot-is-a-sentient-person/">“Google is preparing to fire yet another AI Ethicist for being too concerned about ethics.”</a></blockquote>
+      <details><summary>Details</summary>
+        <p>Lemoine wrote this while on leave in June after arguing that Google’s LaMDA chatbot was sentient. In July he confirmed his dismissal. Google rejected his claim about LaMDA and cited security violations.</p><small>AI ethics</small><footer><a href="https://futurism.com/blake-lemoine-google-interview">Lemoine on testing LaMDA for safety</a></footer>
+      </details>
+    </div>
+  </div>
+</article>
+
 <article id="koren" data-lab="Google" data-link="Mixed reasons" data-outcome="Resigned" data-date="2022-08-30" data-basis="Announced" data-role="Marketing manager" data-reason="Military use">
   <div class="row">
     <aside>
@@ -272,6 +309,23 @@ main header { margin:1.5rem 0 1rem }
       <blockquote><a href="https://x.com/geoffreyhinton/status/1652993570721210372">“I left so that I could talk about the dangers of AI without considering how this impacts Google”</a></blockquote>
       <details><summary>Details</summary>
         <p>Hinton said on May 1 that he left to speak freely about AI risks. In a later interview he also cited his age and dated his departure to the end of April.</p><small>Speaking up</small><footer><a href="https://www.cs.toronto.edu/~hinton/bio.html">Background</a> <a href="https://www.abc.net.au/news/2023-05-03/geoffrey-hinton-godfather-of-ai-quits-google-with-danger-warning/102297868">ABC coverage</a> <a href="https://groups.inf.ed.ac.uk/aics_history/AICSCSHistory_Interview005_GeoffreyHinton_publish.pdf#page=1">Interview and date</a></footer>
+      </details>
+    </div>
+  </div>
+</article>
+
+<article id="newton-rex" data-lab="Stability AI" data-link="AI ethics" data-outcome="Resigned" data-date="2023-11-15" data-basis="Announced" data-role="VP of Audio" data-reason="Training data">
+  <div class="row">
+    <aside>
+      <strong><img src="icons/stability.svg" width="17" height="17" alt="">Stability AI</strong>
+      <h2>Ed Newton-Rex</h2>
+      <div>VP of Audio</div>
+      <a href="#newton-rex">Resigned · Announced <time datetime="2023-11-15">15 Nov 2023</time></a>
+    </aside>
+    <div>
+      <blockquote><a href="https://www.musicbusinessworldwide.com/why-just-resigned-from-my-job-generative-ai/">“I’ve resigned from my role leading the Audio team at Stability AI, because I don’t agree with the company’s opinion that training generative AI models on copyrighted works is ‘fair use’.”</a></blockquote>
+      <details><summary>Details</summary>
+        <p>Newton-Rex argued that models trained on creators’ work without permission could compete with those same creators. He cited Stability AI’s position on fair use as his reason for leaving.</p><small>Training data · AI ethics</small>
       </details>
     </div>
   </div>
@@ -476,6 +530,23 @@ main header { margin:1.5rem 0 1rem }
       <blockquote><a href="https://x.com/johnschulman2/status/1820610863499509855">“This choice stems from my desire to deepen my focus on AI alignment”</a></blockquote>
       <details><summary>Details</summary>
         <p>Schulman wanted to focus on alignment and return to hands-on technical work. He said OpenAI had supported his alignment research.</p><small>Safety research</small><footer><a href="https://threadreaderapp.com/thread/1820610863499509855.html">Mirror</a></footer>
+      </details>
+    </div>
+  </div>
+</article>
+
+<article id="balaji" data-lab="OpenAI" data-link="AI ethics" data-outcome="Resigned" data-date="2024-08" data-basis="Period" data-role="Researcher" data-reason="Training data">
+  <div class="row">
+    <aside>
+      <strong><img src="icons/openai.svg" width="17" height="17" alt="">OpenAI</strong>
+      <h2>Suchir Balaji</h2>
+      <div>Researcher</div>
+      <a href="#balaji">Resigned · <time datetime="2024-08">Aug 2024</time></a>
+    </aside>
+    <div>
+      <blockquote><a href="https://suchir.net/fair_use.html">“Given the existence of a data licensing market, training on copyrighted data without a similar licensing agreement is also a type of market harm, because it deprives the copyright holder of a source of revenue.”</a></blockquote>
+      <details><summary>Details</summary>
+        <p>Balaji left OpenAI in August. In October he explained why he believed training ChatGPT on copyrighted material could harm creators and why those concerns led him to quit.</p><small>Training data · AI ethics</small><footer><a href="https://www.nytimes.com/2024/10/23/technology/openai-copyright-law.html">Departure interview</a></footer>
       </details>
     </div>
   </div>
