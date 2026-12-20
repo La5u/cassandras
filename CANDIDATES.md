@@ -1,8 +1,8 @@
 # Cassandras research notes · 20 December 2026
 
-Three Gemini Helium searches, followed by source checks. These are leads outside the 70 recorded departures. Only count named people who actually left. An employer’s disagreement is compatible with inclusion. A researcher’s later safety criticism alone does not establish a motive for leaving.
+Three Gemini Helium searches, followed by source checks. The first four entries are now included in the 74 recorded departures. The remaining leads are uncounted. Only count named people who actually left. An employer’s disagreement is compatible with inclusion. A researcher’s later safety criticism alone does not establish a motive for leaving.
 
-## Four departures with a direct connection
+## Added to Cassandras
 
 | Person | Departure | Evidence and scope |
 |---|---|---|
