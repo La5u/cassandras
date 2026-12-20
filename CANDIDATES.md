@@ -1,0 +1,35 @@
+# Cassandras research notes · 20 December 2026
+
+Three Gemini Helium searches, followed by source checks. These are leads outside the 70 recorded departures. Only count named people who actually left. An employer’s disagreement is compatible with inclusion. A researcher’s later safety criticism alone does not establish a motive for leaving.
+
+## Four departures with a direct connection
+
+| Person | Departure | Evidence and scope |
+|---|---|---|
+| Emad Mostaque | Stability AI CEO and director, resigned March 2024 | “The concentration of power in AI is bad for us all. I decided to step down to fix this at Stability & elsewhere.” [Statement quoted by TechCrunch](https://techcrunch.com/2024/03/22/stability-ai-ceo-resigns-because-youre-not-going-to-beat-centralized-ai-with-more-centralized-ai/) and [company announcement](https://stability.ai/news-updates/stabilityai-announcement). Broader governance. The sources display different March dates. |
+| Vidana Abdel Khalek | Google trust and safety policy, announced resignation 25 March 2024 | “Through Nimbus, your organization provides cloud AI technology to this government and is thereby contributing to these horrors” from her [resignation email reported by TIME](https://time.com/6964364/exclusive-no-tech-for-apartheid-google-workers-protest-project-nimbus-1-2-billion-contract-with-israel/). She explicitly raised military use of cloud AI. The date is her notice date. |
+| Hasan Ibraheem | Google software engineer, fired 17 April 2024 | “I was arrested at my own office and fired the next day.” His [first-person account](https://hasanibraheem.substack.com/p/does-my-code-kill) dates the sit-in to 16 April and identifies cloud infrastructure and AI services as concerns. Mixed scope. |
+| Javier Medrano | Tesla, Houston Full Self-Driving test operations manager, fired 1 May 2025 according to his complaint | He alleges that he reported unsafe staffing and supervision of public-road tests. The phrase “rolling hazards on public streets” comes from his legal complaint. [Reporting quoting the complaint](https://www.the-independent.com/news/world/americas/tesla-self-driving-safety-lapses-whistleblower-lawsuit-b3022635.html), [termination date](https://driveteslacanada.ca/news/tesla-fsd-whistleblower-lawsuit-houston/), [case docket](https://dockets.justia.com/docket/texas/txsdce/4%3A2026cv05963/2099810). Disputed testing safety allegations, distinct from a claim that the model itself was defective. The [complaint PDF host](https://www.documentcloud.org/documents/28517226-medrano-v-tesla-inc/) blocked direct retrieval. |
+
+## Other leads with specific gaps
+
+| Person | Evidence | What remains unclear |
+|---|---|---|
+| Eddie Hatfield | Google, fired 7 March 2024, three days after disrupting a conference. [TIME interview](https://time.com/6964364/exclusive-no-tech-for-apartheid-google-workers-protest-project-nimbus-1-2-billion-contract-with-israel/) | He raised safety and surveillance concerns about Project Nimbus. Find his own words specifically addressing its AI services. |
+| Mohammad Khatami | Google, fired April 2024. [His account](https://www.newarab.com/opinion/google-fired-me-standing-against-tech-complicity-gaza?amp=1) and [interview on safeguards](https://time.com/6964364/exclusive-no-tech-for-apartheid-google-workers-protest-project-nimbus-1-2-billion-contract-with-israel/) | His statement concerns use of cloud technology beyond safeguards. Check whether he explicitly identified AI as a reason. |
+| Zelda Montes | Google, fired after the 16 April 2024 sit-in. [Personal archive](https://notechforapartheidmemory.com/about/) | The archive discusses AI tools and confirms the firing. Find an attributable personal quote linking both. |
+| Hossam Nasr and Abdo Mohamed | Microsoft, fired after an October 2024 vigil. [Departure reporting](https://www.theguardian.com/us-news/2024/nov/02/microsoft-workers-fired-gaza-vigil) and [joint interview](https://www.aa.com.tr/en/middle-east/fired-microsoft-employees-accuse-company-of-enabling-israel-s-attacks-on-gaza/3542509) | Both later discussed military AI, but the dismissal concerned the vigil. Nasr’s statement on targeting systems belongs to him alone. |
+| Cullen O’Keefe | OpenAI governance, reported departure April 2024. [Gizmodo](https://gizmodo.com/openai-staffers-responsible-for-safety-are-jumping-ship-1851482266/8) | His statement about continuing to work toward safe AGI independently establishes his plans. Did those plans drive the exit? |
+| Gabriel Schubiner | Former Google researcher, [TIME interview](https://time.com/6964364/exclusive-no-tech-for-apartheid-google-workers-protest-project-nimbus-1-2-billion-contract-with-israel/) | He explicitly opposed weaponizing AI. TIME does not identify him as one of the two people who resigned over Nimbus. Confirm departure type and reason. |
+| Frances Haugen | Facebook, 2021. [WIRED interview](https://www.wired.com/story/facebook-whistleblower-frances-haugen-interview/) | Previously surfaced by Neon. Seek a direct connection between resignation and ranking harms, separate from the decision to disclose documents. |
+| Scott Sutfin-Glowski | Microsoft, resignation reported 9 October 2025. [The Verge](https://www.theverge.com/news/797948/microsoft-protest-campus-october-resignation) | The quoted resignation concerns Microsoft’s contracts. Check the full letter for AI-specific objections. |
+
+## Screened out or awaiting primary evidence
+
+- **Felix Jedidja Binder, Meta.** He explicitly says “I did not leave Meta in protest or because of my concerns about the state of alignment and safety practices.” [Sworn declaration, paragraph 9](https://storage.courtlistener.com/recap/gov.uscourts.rid.63685/gov.uscourts.rid.63685.4.10.pdf#page=4). Exclude.
+- **Lukasz Krupski, Tesla.** The two Helium searches disagreed on his dismissal year. The [workplace safety reporting](https://www.handelsblatt.com/unternehmen/industrie/tesla-files-wie-der-insider-krupski-vom-helden-zu-musks-feind-wurde-/29478570.html) does not establish that later Autopilot disclosures caused the dismissal.
+- **Dylan Baker, Alex Hanna, Samy Bengio, Pavel Izmailov, Jimmy Ba, Tony Wu, Joëlle Pineau, Jacob Hilton, Daniel Ziegler.** No sufficiently specific personal departure explanation tying the exit to AI safety was recovered in this pass.
+- **Rumman Chowdhury, Joan Deitchman and Jutta Williams.** Check individual employment outcomes and reasons before treating a team closure as a safety-related firing.
+- **Collin Burns and Chris Fall, CAISI.** Public institute leads, outside the company list. No employee statement recovered linking the exit to a safety position.
+- **Mophat Okinyi, Richard Mathenge and Arturo Béjar.** Verify resignation or firing versus end of contract before pursuing motive.
+- **Sophie Zhang, Ashok Chandwaney, Yoel Roth, Daniel Motaung, Juan Sebastián Pinto, Daniel Stein, Kyle Vogt, Dan Kan, Bo Li, Dawn Song and Sanmi Koyejo.** Search leads only. No employee statement checked here establishes AI safety as a cause of departure.
