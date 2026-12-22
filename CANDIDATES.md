@@ -48,3 +48,7 @@ Search leads followed by source checks. Entries in the first table are included 
 - **Unnamed DeepMind engineer, London.** Tribunal claim over dismissal for opposing sales to Israel. Google says the engineer resigned. [Computer Weekly](https://www.computerweekly.com/news/366643389/Google-AI-engineer-dismissed-for-opposing-tech-sales-to-Israel). Recheck if named.
 - **Evan Nakano (Tesla), Robbie Miller (Uber), Liz O’Sullivan (Clarifai), Ahmed Shahrour (Amazon).** Nakano’s 2015 letter is known only through reporting that could not be opened. The others worked outside the listed companies. O’Sullivan’s [own account](https://www.aclu.org/news/national-security/i-quit-my-job-protest-my-companys-work-building-killer) is strong if the scope widens.
 - **Patrick Fort and Joe Lopez, Microsoft.** Read in full: neither [Fort’s letter](https://medium.com/@noazureforapartheid/departure-a-letter-by-patrick-fort-608997292d78) nor [Lopez’s](https://medium.com/@noazureforapartheid/my-statement-on-the-issues-relating-to-technology-services-in-israel-and-gaza-a-letter-by-joe-d6b954c38526) mentions AI. Both object to Azure cloud services.
+
+## Archived copies of X posts
+
+Checked 22 December 2026. Of the 20 X posts used as main quotes, 19 have a Wayback Machine copy containing the quote. For recent posts, look for the twitter.com address. The exception is [Vie McCoy’s post](https://x.com/viemccoy/status/2128999039001915859): the Wayback Machine refused to save it, citing limits on archiving X.
