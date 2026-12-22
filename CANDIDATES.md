@@ -32,7 +32,7 @@ Search leads followed by source checks. Entries in the first table are included 
 | Joe Lopez | Microsoft, fired May 2025 after disrupting the Build keynote. [Fortune](https://fortune.com/2025/05/22/microsoft-israel-military-protest-employee/), [letter](https://medium.com/@noazureforapartheid/my-statement-on-the-issues-relating-to-technology-services-in-israel-and-gaza-a-letter-by-joe-d6b954c38526) | The quotes checked concern Azure, not AI. |
 | Muhammad Abdulkariim | Microsoft, Cairo. [Letter](https://medium.com/@noazureforapartheid/resigning-for-justice-a-letter-by-muhammad-abdulkariim-b12a11b50d53) | Letter not read. No independent coverage found. |
 | Tyler Breisacher | Google, resigned April 2018. [Business Insider via Yahoo](https://www.yahoo.com/news/googler-quit-protest-project-maven-213552029.html) | Reported as leaving partly over Project Maven. Find a direct quote saying so. |
-| Axios’s 24 departures | [Axios, 19 December 2026](https://www.axios.com/2026/12/19/ai-chernobyl-inside-the-ai-safety-brain-drain) | Blocked to scripts. Compare its named departures with this page. |
+| Axios’s 24 departures | [Axios, 19 December 2026](https://www.axios.com/2026/12/19/ai-chernobyl-inside-the-ai-safety-brain-drain) counts at least 24 safety and ethics departures since June. | Read 22 December. Everyone it names is included, and the unnamed chip-making departure appears to be Robert O’Callahan. This page has 20 since June, chosen by different rules. Axios does not publish the other names. |
 
 ## Screened out or awaiting primary evidence
 
