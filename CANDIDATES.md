@@ -1,6 +1,6 @@
 # Cassandras research notes · 22 December 2026
 
-Search leads followed by source checks. Entries in the first table are included in the 79 recorded departures. The remaining leads are uncounted. Only count named people who actually left. An employer’s disagreement is compatible with inclusion. A researcher’s later safety criticism alone does not establish a motive for leaving.
+Search leads followed by source checks. Entries in the first table are included in the 80 recorded departures. The remaining leads are uncounted. Only count named people who actually left. An employer’s disagreement is compatible with inclusion. A researcher’s later safety criticism alone does not establish a motive for leaving.
 
 ## Added to Cassandras
 
@@ -14,6 +14,7 @@ Search leads followed by source checks. Entries in the first table are included 
 | Meredith Whittaker | Google, departure reported 15 July 2019 | Said Google was not a place to continue AI ethics work. [Statement quoted by TechCrunch](https://techcrunch.com/2019/07/15/meredith-whittaker-ai-researcher-and-an-organizer-of-last-years-google-walkout-is-leaving-the-company). AI ethics. |
 | Alex Hanna and Dylan Baker | Google Ethical AI, February 2022 | [Both letters in full](https://news.techworkerscoalition.org/2022/02/08/issue-3). Hanna’s is mainly about workplace racism, so mixed reasons. Baker cites “ethical concerns”, so AI ethics. |
 | Nicholas Carlini | Google DeepMind, announced 5 March 2025 | [Own post](https://nicholas.carlini.com/writing/2025/career-update.html) blames obstacles to publishing security research. Mixed reasons. |
+| Maryam Shalaby | Microsoft, Cairo, resigned 16 June 2025 | [Resignation email](https://medium.com/@noazureforapartheid/microsoft-is-co-mp-licit-and-that-is-why-i-am-lea-vin-g-a-letter-by-maryam-shalaby-f7be99913c48) objects to “provisioning AI and azure services to power the Israeli military”. Text supplied by the site owner because Medium blocks scripts. Included by default, like Agrawal and Mathieu. |
 
 ## Other leads with specific gaps
 
@@ -27,7 +28,6 @@ Search leads followed by source checks. Entries in the first table are included 
 | Gabriel Schubiner | Former Google researcher, [TIME interview](https://time.com/6964364/exclusive-no-tech-for-apartheid-google-workers-protest-project-nimbus-1-2-billion-contract-with-israel/) | He explicitly opposed weaponizing AI. TIME does not identify him as one of the two people who resigned over Nimbus. Confirm departure type and reason. |
 | Frances Haugen | Facebook, 2021. [WIRED interview](https://www.wired.com/story/facebook-whistleblower-frances-haugen-interview/) | Previously surfaced by Neon. Seek a direct connection between resignation and ranking harms, separate from the decision to disclose documents. |
 | Scott Sutfin-Glowski | Microsoft, resignation reported 9 October 2025. [The Verge](https://www.theverge.com/news/797948/microsoft-protest-campus-october-resignation), [letter](https://medium.com/@noazureforapartheid/leaving-microsoft-a-letter-by-principal-software-engineer-scott-suftin-glowski-962d8b00e67a) | Medium blocks scripted reading. Read the letter in a browser for AI-specific objections. |
-| Maryam Shalaby | Microsoft, Cairo, resigned 16 June 2025. [Siasat](https://www.siasat.com/egyptian-engineer-resigns-from-microsoft-to-protest-firms-role-in-gaza-genocide-3235223/), [letter](https://medium.com/@noazureforapartheid/microsoft-is-co-mp-licit-and-that-is-why-i-am-lea-vin-g-a-letter-by-maryam-shalaby-f7be99913c48) | Closest to inclusion. Press paraphrases an objection to Azure and AI tools for the Israeli military. Confirm it in the letter. |
 | Patrick Fort | Microsoft, resigned 18 November 2025. [KQED interview](https://www.kqed.org/news/12064555/protests-at-microsoft-conference-target-tech-giants-ties-with-israeli-military), [letter](https://medium.com/@noazureforapartheid/departure-a-letter-by-patrick-fort-608997292d78) | The resignation is clear. The quotes checked concern Azure, not AI. |
 | Joe Lopez | Microsoft, fired May 2025 after disrupting the Build keynote. [Fortune](https://fortune.com/2025/05/22/microsoft-israel-military-protest-employee/), [letter](https://medium.com/@noazureforapartheid/my-statement-on-the-issues-relating-to-technology-services-in-israel-and-gaza-a-letter-by-joe-d6b954c38526) | The quotes checked concern Azure, not AI. |
 | Muhammad Abdulkariim | Microsoft, Cairo. [Letter](https://medium.com/@noazureforapartheid/resigning-for-justice-a-letter-by-muhammad-abdulkariim-b12a11b50d53) | Letter not read. No independent coverage found. |
